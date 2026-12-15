@@ -1,6 +1,3 @@
-# local tooling / agent config
-.claude/
-
 # OS / editor cruft
 .DS_Store
 Thumbs.db

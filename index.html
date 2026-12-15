@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Offline Decred (DCR) paper wallet generator. Runs entirely in your browser — no network, no dependencies. Native 33-word, Cake/DCRDEX/Bison 15-word, BIP39 and hex seeds.">
+<meta name="description" content="Offline Decred (DCR) paper wallet generator. Runs entirely in your browser — no network, no dependencies. 24-word BIP39 (Cake Wallet, hardware wallets), 33-word Decred native, and hex seeds.">
 <title>Decred Paper Wallet — offline cold-storage generator</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMkVENkExJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMzZDNUUwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTInIGZpbGw9J3VybCgjZyknLz48cGF0aCBkPSdNNDMuMjEgNDAuMjQgNTEgNDhoLTcuNjVMMzAuNSAzNS4yaDhhNi40IDYuNCAwIDEgMCAwLTEyLjhoLTIuNkwyOS40MyAxNmg4LjcyQTEyLjgyIDEyLjgyIDAgMCAxIDUxIDI4LjhjMCA1LjItMi4zIDkuMjYtNy43OSAxMS40NCcgZmlsbD0nI2ZmZicvPjxwYXRoIGQ9J00yMC43OSAyMy43NiAxMyAxNmg3LjY2bDEyLjg1IDEyLjhoLTcuOTVhNi40IDYuNCAwIDEgMCAwIDEyLjhoMi41OWw2LjQyIDYuNGgtOC43MkExMi44MiAxMi44MiAwIDAgMSAxMyAzNS4yYzAtNS4yIDIuMy05LjI2IDcuNzktMTEuNDQnIGZpbGw9JyNmZmYnLz48L3N2Zz4=">
 <style>
@@ -232,10 +232,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
           <div>
             <div class="lbl">Seed format</div>
             <div class="seg" id="fmtGroup" role="group" aria-label="Seed format">
-              <button type="button" data-fmt="native33" aria-pressed="true">Decred<span class="sub">33 words · native</span></button>
-              <button type="button" data-fmt="bison15" aria-pressed="false">Cake · Bison<span class="sub">15 words</span></button>
-              <button type="button" data-fmt="bip39-12" aria-pressed="false">BIP39<span class="sub">12 words</span></button>
-              <button type="button" data-fmt="bip39-24" aria-pressed="false">BIP39<span class="sub">24 words</span></button>
+              <button type="button" data-fmt="bip39" aria-pressed="true">BIP39<span class="sub">24 words</span></button>
+              <button type="button" data-fmt="native33" aria-pressed="false">Decred<span class="sub">33 words · native</span></button>
               <button type="button" data-fmt="hex" aria-pressed="false">Hex seed<span class="sub">raw 32 bytes</span></button>
             </div>
           </div>
@@ -243,7 +241,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
             <div class="lbl">Passphrase <span class="soft" id="passWordHint">(optional 25th word)</span></div>
             <div class="pass-wrap">
               <input id="pass" class="text" placeholder="leave blank for none" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" />
-              <div class="pass-note" id="passNote" style="display:none;">Native Decred seeds don't use a passphrase — the words are the seed.</div>
+              <div class="pass-note" id="passNote" style="display:none;"></div>
             </div>
           </div>
         </div>
@@ -301,7 +299,6 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
         </div>
         <div class="seedgrid secret" id="seedGrid"></div>
         <div class="keyval coral secret" id="seedHex" style="display:none;font-size:15px;"></div>
-        <div id="bdayLine" style="display:none;margin-top:12px;font-size:12px;color:rgba(220,242,235,.5);font-family:'JetBrains Mono',monospace;">Wallet birthday <span id="bdayVal" style="color:var(--accent);"></span> — encoded in the seed for fast SPV restore.</div>
         <div class="btnbar">
           <button type="button" class="copybtn danger" id="copySeed" data-copy="seed">⧉ Copy seed phrase</button>
         </div>
@@ -324,7 +321,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       </div>
       <div class="vbody" id="vBody">
         <div class="lbl">Seed phrase or hex seed</div>
-        <textarea class="varea" id="vInput" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste a 33-word Decred phrase, a 15-word Cake / DCRDEX / Bison phrase, a 12 / 24-word BIP39 phrase, or a hex seed…"></textarea>
+        <textarea class="varea" id="vInput" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste a 24-word BIP39 phrase (or 12 / 15 / 18 / 21-word), a 33-word Decred native phrase, or a hex seed…"></textarea>
         <div class="vrow">
           <input id="vPass" class="text" style="flex:1;min-width:240px;width:auto;" placeholder="BIP39 passphrase (optional)" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" />
           <button type="button" class="btn btn-primary" id="vCheck" style="padding:11px 20px;">Check seed</button>
@@ -7648,62 +7645,9 @@ zoo`.split("\n"));
     return w;
   }
 
-  // ---- DCRDEX / Bison Wallet / Cake Wallet 15-word seed (entropy + birthday) ----
-  // Layout (165 bits): 18-byte entropy + 2-byte birthday (days since epoch, BE) +
-  // 5-bit checksum (top 5 bits of sha256(entropy||days)). Words: BIP39 English list,
-  // 11 bits/word, MSB-first. Exactly matches decred.org/dcrdex/client/mnemonic.
-  var BISON_ENT = 18, BISON_SPD = 86400;
   var WLB = window.BIP39_WORDLIST || [];
   var WLBIDX = {}; for (var bi=0;bi<WLB.length;bi++) WLBIDX[WLB[bi]] = bi;
-
-  function concatBytes(a, b){ var o = new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
-
-  async function encode15Word(entropy, unixSecs){
-    if (!(entropy instanceof Uint8Array) || entropy.length !== BISON_ENT) throw E('Bison/Cake seed entropy must be 18 bytes.');
-    if (typeof unixSecs !== 'number' || !Number.isFinite(unixSecs) || unixSecs < 0) throw E('Bison/Cake seed timestamp must be a non-negative number.');
-    var days = Math.floor(unixSecs / BISON_SPD) & 0xffff;
-    var buf = new Uint8Array(21);
-    buf.set(entropy, 0); buf[18] = (days >> 8) & 0xff; buf[19] = days & 0xff;
-    buf[20] = (await sha256(buf.slice(0, 20)))[0] & 0xf8;
-    var bits = '';
-    for (var i=0;i<buf.length;i++) bits += buf[i].toString(2).padStart(8, '0');
-    var words = [];
-    for (var w=0;w<15;w++) words.push(WLB[parseInt(bits.slice(w*11, w*11+11), 2)]);
-    return words.join(' ');
-  }
-  async function decode15Word(words){
-    if (!Array.isArray(words) || words.length !== 15) throw E('A Cake / DCRDEX / Bison seed is exactly 15 words.');
-    var bits = '';
-    for (var k=0;k<15;k++){
-      var raw = typeof words[k] === 'string' ? words[k] : String(words[k] || '');
-      var v = WLBIDX[raw.toLowerCase()];
-      if (v === undefined) throw E('“'+raw+'” is not in the BIP39 word list.');
-      bits += v.toString(2).padStart(11, '0');
-    }
-    bits += '000'; // pad 165 -> 168 bits
-    var buf = new Uint8Array(21);
-    for (var i=0;i<21;i++) buf[i] = parseInt(bits.slice(i*8, i*8+8), 2);
-    var acquired = buf[20] >> 3;
-    var calc = (await sha256(buf.slice(0, 20)))[0] >> 3;
-    if (acquired !== calc) throw E('Checksum failed — double-check the 15 words and their order.');
-    return { entropy: buf.slice(0, 18), unixSecs: ((buf[18] << 8) | buf[19]) * BISON_SPD };
-  }
-  // Bison-compatible derivation: blake256(entropy || uint32_BE(42)) is the BIP32 seed.
-  async function walletFrom15Entropy(entropy){
-    var tweaked = DCR.blake256(concatBytes(entropy, new Uint8Array([0,0,0,42])));
-    return await walletFromSeedBytes(tweaked, 0);
-  }
-  async function generate15Word(){
-    var entropy = DCR.randomBytes(18);
-    var unixSecs = Math.floor(Date.now() / 1000);
-    var mnemonic = await encode15Word(entropy, unixSecs);
-    var w = await walletFrom15Entropy(entropy);
-    w.kind = 'bison15'; w.mnemonic = mnemonic; w.words = mnemonic.split(' ');
-    w.birthday = unixSecs; w.entropyHex = DCR.bytesToHex(entropy);
-    return w;
-  }
-
-  var BIP39_COUNTS = {12:1,18:1,21:1,24:1};
+  var BIP39_COUNTS = {12:1,15:1,18:1,21:1,24:1};
 
   async function restoreFromInput(text, passphrase){
     if (passphrase === undefined) passphrase = '';
@@ -7726,22 +7670,6 @@ zoo`.split("\n"));
       wh.passphraseIgnored = !!passphrase;
       wh.label = 'Decred seed (hex · ' + (h.length/2) + ' bytes)';
       return wh;
-    }
-
-    // Exactly 15 words -> Cake Wallet / DCRDEX / Bison Wallet seed (entropy + birthday).
-    // (A 15-word phrase is not a valid Decred native seed. Bison and standard BIP39 15
-    //  both put a 5-bit sha256 checksum after the same first 160 bits, so every valid
-    //  BIP39 15-word phrase is also a valid Bison one; there is no telling them apart,
-    //  and the Bison interpretation is the meaningful one here.)
-    if (tokens.length === 15){
-      var dec = await decode15Word(tokens); // throws precise word/checksum errors
-      var canon15 = await encode15Word(dec.entropy, dec.unixSecs);
-      var w15 = await walletFrom15Entropy(dec.entropy);
-      w15.kind = 'bison15'; w15.mnemonic = canon15; w15.words = canon15.split(' ');
-      w15.birthday = dec.unixSecs; w15.entropyHex = DCR.bytesToHex(dec.entropy);
-      w15.passphraseIgnored = !!passphrase;
-      w15.label = 'Cake · DCRDEX · Bison · 15 words';
-      return w15;
     }
 
     var pgpCount = tokens.filter(function(t){ return IDX[t.toLowerCase()] !== undefined; }).length;
@@ -7776,7 +7704,7 @@ zoo`.split("\n"));
     if (!valid){
       var allBip39 = BIP39_COUNTS[tokens.length] && tokens.every(function(t){ return WLBIDX[t.toLowerCase()] !== undefined; });
       if (allBip39) throw E('BIP39 checksum failed — double-check the ' + tokens.length + ' words and their order.');
-      throw E('Not a recognized Decred (33-word) or BIP39 (12/18/21/24-word) seed phrase. Check for typos or missing words.');
+      throw E('Not a recognized BIP39 (12/15/18/21/24-word) or Decred (33-word) seed phrase. Check for typos or missing words.');
     }
     var lower = trimmed.toLowerCase();
     var wb = await DCR.walletFromMnemonic(lower, passphrase, 0);
@@ -7792,10 +7720,6 @@ zoo`.split("\n"));
   DCR.walletFromSeedBytes = walletFromSeedBytes;
   DCR.generateNativeWallet = generateNativeWallet;
   DCR.generateHexSeed = generateHexSeed;
-  DCR.encode15Word = encode15Word;
-  DCR.decode15Word = decode15Word;
-  DCR.walletFrom15Entropy = walletFrom15Entropy;
-  DCR.generate15Word = generate15Word;
   DCR.restoreFromInput = restoreFromInput;
   Object.freeze(DCR);
 })();
@@ -7834,35 +7758,33 @@ zoo`.split("\n"));
   }
 
   var state = {
-    format: 'native33',     // native33 | bison15 | bip39-12 | bip39-24 | hex
+    format: 'bip39',        // bip39 (24-word) | native33 | hex
     passphrase: '',
     wallet: null
   };
 
-  function strengthFor(fmt){ return fmt === 'bip39-12' ? 128 : 256; }
-  function isBip39(fmt){ return fmt === 'bip39-12' || fmt === 'bip39-24'; }
+  function isBip39(fmt){ return fmt === 'bip39'; }
+  function ordinal(n){
+    var v = n % 100;
+    return n + ((v >= 11 && v <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'));
+  }
 
-  function fmtBday(secs){ try { return new Date(secs*1000).toISOString().slice(0,10); } catch(e){ return '—'; } }
   function hexBytes(w){ return w.seedHex ? (w.seedHex.length / 2) : 0; }
   function seedTitleFor(w){ return w && w.kind === 'hex' ? 'Recovery seed (hex)' : 'Recovery seed phrase'; }
   function seedNoteFor(w){
     if (!w) return '';
     if (w.kind === 'native') return 'Decred PGP word list · ' + w.words.length + ' words · imports into Decrediton / dcrwallet';
-    if (w.kind === 'bison15') return '15-word seed · Cake Wallet · DCRDEX · Bison Wallet';
     if (w.kind === 'hex') return 'raw ' + hexBytes(w) + '-byte seed · dcrwallet hex import · keep it secret';
     return 'BIP39 · ' + (w.words ? w.words.length + ' words · ' : '')
-      + (w.passphraseUsed ? 'passphrase set — required to restore' : 'write it down, keep it secret');
+      + (w.passphraseUsed ? 'passphrase set — required to restore' : 'imports into Cake Wallet & hardware wallets');
   }
   function passNoteFor(fmt){
     if (fmt === 'native33') return 'Native Decred seeds don’t use a passphrase — the words are the seed.';
-    if (fmt === 'bison15') return 'Cake / DCRDEX / Bison 15-word seeds don’t use a passphrase.';
     if (fmt === 'hex') return 'Raw hex seeds are used directly — no passphrase.';
     return '';
   }
   function passWordHint(fmt){
-    if (fmt === 'bip39-12') return '(optional 13th word)';
-    if (fmt === 'bip39-24') return '(optional 25th word)';
-    return '(optional)';
+    return fmt === 'bip39' ? '(optional 25th word)' : '(optional)';
   }
   function applyPassphraseUI(fmt, customWordHint){
     var bip = isBip39(fmt);
@@ -7891,20 +7813,17 @@ zoo`.split("\n"));
   }
   function metaFor(w){
     var f = w.kind === 'native' ? 'Decred native ' + w.words.length + '-word'
-          : w.kind === 'bison15' ? 'Cake / DCRDEX / Bison 15-word'
           : w.kind === 'hex' ? 'raw hex seed'
           : 'BIP39 ' + (w.words ? w.words.length : '') + '-word' + (w.passphraseUsed ? ' + passphrase' : '');
     return 'Decred mainnet · ' + f + ' · secp256k1 · ' + w.path;
   }
   function printFmtLabel(w){
     if (w.kind === 'native') return 'Decred native · ' + w.words.length + '-word seed';
-    if (w.kind === 'bison15') return 'Cake / DCRDEX / Bison · 15-word · birthday ' + fmtBday(w.birthday);
     if (w.kind === 'hex') return 'Raw hex seed (' + hexBytes(w) + ' bytes)';
     return 'BIP39 · ' + w.words.length + '-word seed' + (w.passphraseUsed ? ' + passphrase' : '');
   }
   function printSeedLabel(w){
     if (w.kind === 'native') return 'Recovery seed phrase (Decred PGP)';
-    if (w.kind === 'bison15') return 'Recovery seed phrase (15-word · Cake/DCRDEX/Bison)';
     if (w.kind === 'hex') return 'Recovery seed (hex)';
     return 'Recovery seed phrase (BIP39)';
   }
@@ -7949,7 +7868,6 @@ zoo`.split("\n"));
     for (var i=0;i<blank.length;i++){ var el = $(blank[i]); if (el) el.textContent = '—'; }
     var empty = ['qrAddr','qrWif','seedGrid','ps_words','ps_qraddr','ps_qrwif'];
     for (var j=0;j<empty.length;j++){ var e2 = $(empty[j]); if (e2) e2.innerHTML = ''; }
-    var bday = $('bdayLine'); if (bday) bday.style.display = 'none';
     var pass = $('ps_passline'); if (pass) pass.style.display = 'none';
   }
 
@@ -7977,9 +7895,6 @@ zoo`.split("\n"));
     seedBtn.textContent = seedBtnLabel;
     seedBtn.setAttribute('data-label', seedBtnLabel);
     seedBtn.classList.remove('copied');
-
-    if (w.kind === 'bison15'){ $('bdayLine').style.display = 'block'; $('bdayVal').textContent = fmtBday(w.birthday); }
-    else $('bdayLine').style.display = 'none';
 
     // print sheet
     $('ps_addr').textContent = w.address;
@@ -8034,10 +7949,9 @@ zoo`.split("\n"));
       if (seq !== walletSeq) return;
       var w;
       if (fmt === 'native33') w = await window.DCR.generateNativeWallet();
-      else if (fmt === 'bison15') w = await window.DCR.generate15Word();
       else if (fmt === 'hex') w = await window.DCR.generateHexSeed();
       else {
-        w = await window.DCR.generateWallet(strengthFor(fmt), passphrase);
+        w = await window.DCR.generateWallet(256, passphrase);
         w.kind = 'bip39'; w.words = w.mnemonic.split(' ');
         w.passphrase = passphrase;
         w.passphraseUsed = !!passphrase;
@@ -8081,10 +7995,9 @@ zoo`.split("\n"));
     for (var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-fmt') === fmt ? 'true' : 'false');
   }
   function kindToFormat(w){
+    if (w.kind === 'bip39') return w.words && w.words.length === 24 ? 'bip39' : null;
     if (w.kind === 'native') return w.words && w.words.length === 33 ? 'native33' : null;
-    if (w.kind === 'bison15') return 'bison15';
     if (w.kind === 'hex') return w.seedHex && w.seedHex.length === 64 ? 'hex' : null;
-    if (w.kind === 'bip39') return w.words && w.words.length === 12 ? 'bip39-12' : (w.words && w.words.length === 24 ? 'bip39-24' : null);
     return null;
   }
   // Promote a verified/imported seed to the main wallet card so it can be printed.
@@ -8097,12 +8010,12 @@ zoo`.split("\n"));
     if (res.kind === 'bip39'){
       state.passphrase = res.passphrase || '';
       $('pass').value = state.passphrase;
-      state.format = fmt || 'bip39-24';
+      state.format = 'bip39';
       highlightFormat(fmt);
-      var customHint = fmt ? null : '(optional ' + ((res.words ? res.words.length : 24) + 1) + 'th word)';
-      applyPassphraseUI(state.format, customHint);
+      var customHint = fmt ? null : '(optional ' + ordinal((res.words ? res.words.length : 24) + 1) + ' word)';
+      applyPassphraseUI('bip39', customHint);
     } else {
-      state.format = fmt || (res.kind === 'native' ? 'native33' : res.kind === 'hex' ? 'hex' : 'bison15');
+      state.format = res.kind === 'hex' ? 'hex' : 'native33';
       highlightFormat(fmt);
       applyPassphraseUI(state.format);
     }
@@ -8164,7 +8077,6 @@ zoo`.split("\n"));
     impBar.appendChild(imp); left.appendChild(impBar);
     left.appendChild(field('Address', res.address, false));
     left.appendChild(field('Derivation path', res.path, false));
-    if (res.birthday) left.appendChild(field('Wallet birthday', fmtBday(res.birthday) + ' (encoded in seed)', false));
     // WIF behind reveal
     var wf = document.createElement('div'); wf.className = 'vfield';
     var wk = document.createElement('div'); wk.className = 'k'; wk.textContent = 'Private key (WIF)';
@@ -8236,7 +8148,7 @@ zoo`.split("\n"));
 
   function enginesLoaded(){
     var D = window.DCR;
-    return !!(D && D.generateWallet && D.generateNativeWallet && D.generate15Word
+    return !!(D && D.generateWallet && D.generateNativeWallet && D.generateHexSeed
       && window.QR && window.PGP_WORDLIST && window.BIP39_WORDLIST
       && window.crypto && window.crypto.subtle);
   }
@@ -8257,7 +8169,14 @@ zoo`.split("\n"));
   // A corrupted save or broken browser fails loudly instead of producing bad keys.
   async function selfTest(){
     var D = window.DCR;
-    // 1. Decred native 33-word (dcrd hdkeychain-derived reference vector)
+    // 1. BIP39 24-word + 12-word + passphrase (official Trezor vectors)
+    var tz24 = await D.walletFromMnemonic('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art', 'TREZOR', 0);
+    if (tz24.address !== 'DsmY2p2histnSL64jafPTWkKYe2dHHz5JJP' || tz24.wif !== 'PmQdXwtgRoMp2Tk62LuidV1ndS2puFbLoBq1WdVp4yQZiyEfCMXTc')
+      throw new Error('Self-test failed: 24-word BIP39 derivation mismatch.');
+    var tz12 = await D.walletFromMnemonic('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about', 'TREZOR', 0);
+    if (tz12.address !== 'Dsn1KktBp4eWd7JSPt1HYkLdPbgtEvqZLsj')
+      throw new Error('Self-test failed: 12-word BIP39 derivation mismatch.');
+    // 2. Decred native 33-word (dcrd hdkeychain-derived reference vector)
     var seed = D.hexToBytes('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f');
     var mn = await D.encodeSeedMnemonic(seed);
     if (mn !== 'aardvark adviser accrue aggregate adrift almighty afflict amusement aimless applicant allow armistice ammo asteroid apple atmosphere assume Babylon atlas barbecue baboon bifocals backward bookseller beaming bottomless beehive bravado befriend breakaway berserk businessman cement')
@@ -8265,18 +8184,7 @@ zoo`.split("\n"));
     var w = await D.walletFromSeedBytes(seed, 0);
     if (w.address !== 'DsUobw8mjYbXT9BrrwkNt5NaUveJyqiBDtc' || w.wif !== 'PmQemEJb6WZy33Lk2SccamHvXPovET3LxgFX7Q7pRiE6rg1e4GBPh')
       throw new Error('Self-test failed: key derivation mismatch.');
-    // 2. Cake/DCRDEX/Bison 15-word (decred/libwallet dcr_test.go vector)
-    var dec = await D.decode15Word('peace option follow minute useful proud orphan zero truck response satisfy shell need chef silly'.split(' '));
-    if (D.bytesToHex(dec.entropy) !== 'a1d3756ac6aeff59a737fde936f6fd62b93c' || dec.unixSecs !== 1740614400)
-      throw new Error('Self-test failed: 15-word decoding mismatch.');
-    var w15 = await D.walletFrom15Entropy(dec.entropy);
-    if (w15.address !== 'DsXUwBFUZsGw6r1JXcAs2EFh6Ug51VDeWez')
-      throw new Error('Self-test failed: 15-word derivation mismatch.');
-    // 3. BIP39 + passphrase (Trezor vector mnemonic)
-    var tz = await D.walletFromMnemonic('abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about', 'TREZOR', 0);
-    if (tz.address !== 'Dsn1KktBp4eWd7JSPt1HYkLdPbgtEvqZLsj')
-      throw new Error('Self-test failed: BIP39 derivation mismatch.');
-    // 4. QR generator: the module matrix for the native vector's address, as rows of
+    // 3. QR generator: the module matrix for the native vector's address, as rows of
     //    0/1 joined by newlines, must hash to a known answer. The matrix was checked
     //    against libqrencode (identical data and ECC codewords; only the mask choice
     //    differs) and decoded back to the address by zbar. test/verify.js pins it too.
@@ -8383,7 +8291,7 @@ zoo`.split("\n"));
     checkEngines().then(selfTest).then(function(){
       selfTestOk = true;
       updateBadge();
-      setFormat('native33'); // triggers first generate()
+      setFormat('bip39'); // triggers first generate() (24-word BIP39 default)
     }).catch(function(e){
       fatal(e && e.message ? e.message : 'Startup failed.');
     });

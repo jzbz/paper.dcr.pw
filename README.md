@@ -1,6 +1,6 @@
 # Decred Paper Wallet — `index.html`
 
-A **single, self-contained HTML file** — 327 KB, one file, nothing else — that generates
+A **single, self-contained HTML file** — 321 KB, one file, nothing else — that generates
 real, spendable Decred (DCR) mainnet paper wallets **entirely offline**. Open it in any
 modern browser — no server, no network, no runtime dependencies (everything is inlined).
 Save it to disk and run it air-gapped. It needs Chrome or Edge 93, Firefox 92 or Safari
@@ -14,54 +14,42 @@ Save it to disk and run it air-gapped. It needs Chrome or Edge 93, Firefox 92 or
 
 ## Supported seed formats
 
-The **Seed format** selector produces five kinds of wallet. All derive the first
+The **Seed format** selector produces three 256-bit wallet formats. All derive the first
 external address at BIP44 path **`m/44'/42'/0'/0/0`** (Decred coin type 42, secp256k1),
 and all yield a mainnet `Ds…` address + `Pm…` WIF private key.
 
 | Format | Words | Encoding | Imports into |
 |--------|-------|----------|--------------|
-| **Decred native** *(default)* | **33** | dcrwallet PGP word-list seed | Decrediton / dcrwallet (CLI) |
-| **Cake · DCRDEX · Bison** | **15** | custom: entropy + **birthday** + checksum | Cake Wallet, DCRDEX, Bison Wallet |
-| **BIP39** | 12 | BIP39 (128-bit) | hardware / third-party wallets |
-| **BIP39** | 24 | BIP39 (256-bit) | hardware / third-party wallets |
+| **BIP39** *(default)* | **24** | BIP39 (256-bit) | Cake Wallet, hardware & third-party wallets |
+| **Decred native** | **33** | dcrwallet PGP word-list seed | Decrediton / dcrwallet (CLI) |
 | **Hex seed** | — | raw 32-byte seed (hex) | dcrwallet hex import |
 
 ### How each format derives keys
+- **BIP39 (24-word):** standard BIP39 — 256-bit entropy + 8-bit SHA-256 checksum →
+  English mnemonic → `PBKDF2-HMAC-SHA512` (`"mnemonic"`+passphrase, 2048 rounds) →
+  64-byte BIP32 seed. Optional passphrase (25th word) supported.
 - **Native (33-word):** 32 random bytes are the BIP32 seed *directly* (HMAC-SHA512
   `"Bitcoin seed"` → master key). The 33 words encode those 32 bytes plus a 1-byte
   checksum via the interleaved 512-word **PGP word list**; checksum byte =
   `sha256(sha256(seed))[0]`. **No passphrase** — the words *are* the seed.
-- **15-word (Cake / DCRDEX / Bison):** a custom format (`decred.org/dcrdex/client/mnemonic`,
-  also used by `decred/libwallet`). 165 bits = **18-byte entropy + 2-byte birthday**
-  (days since the Unix epoch, big-endian) + a 5-bit checksum (top 5 bits of
-  `sha256(entropy‖birthday)`), encoded with the standard BIP-0039 English word list,
-  11 bits/word, MSB-first. The BIP32 seed is **`blake256(entropy ‖ uint32_BE(42))`** —
-  this `blake256` tweak (coin type 42) is exactly what makes Cake, DCRDEX and Bison
-  produce the *same* wallet. The birthday speeds up SPV restore and does **not** affect
-  the keys. **No passphrase** (disallowed by the format).
-- **BIP39 (12/24):** standard BIP39 — entropy → English mnemonic → `PBKDF2-HMAC-SHA512`
-  (`"mnemonic"`+passphrase, 2048 rounds) → 64-byte BIP32 seed. Optional passphrase
-  (25th word) supported.
 - **Hex seed:** 32 random bytes used as the BIP32 seed directly (identical derivation
   to the 33-word native format — the 33 words are just a checksummed encoding of these
   bytes). Importable via dcrwallet's hex seed entry.
 
-This matches `decred/dcrwallet` (`walletseed`, `pgpwordlist`), `decred/dcrd`
-(`hdkeychain`), and `decred.org/dcrdex/client/mnemonic` + `decred/libwallet`
-(`dcr/loader.go`, `STFifteenWords`).
+This matches BIP-0039 / BIP-0044, `decred/dcrwallet` (`walletseed`, `pgpwordlist`), and
+`decred/dcrd` (`hdkeychain`).
 
 ---
 
 ## Verify or import a seed
 
-An offline tool to **bring your own seed**. Paste a 33-word Decred phrase, a 15-word
-Cake/DCRDEX/Bison phrase (its encoded birthday is shown), a 12/24-word BIP39 phrase, or a
-raw hex seed. The format is auto-detected; it validates word membership, position parity,
-and the checksum, and reports precise errors (unknown word, swapped/missing word, checksum
-failure). A 15-word phrase is always interpreted as the Cake/DCRDEX/Bison format. It then
-shows the re-derived address (use it to confirm a freshly written-down phrase before
+An offline tool to **bring your own seed**. Paste a 24-word BIP39 phrase (or an existing
+12/15/18/21-word BIP39 phrase), a 33-word Decred native phrase, or a raw hex seed. The
+format is auto-detected; it validates word membership, position parity, and the checksum,
+and reports precise errors (unknown word, swapped/missing word, checksum failure). It
+then shows the re-derived address (use it to confirm a freshly written-down phrase before
 funding) and a **“Use as paper wallet”** button that loads the seed into the main card so
-you can print it. Words are re-rendered in canonical form (PGP casing / lowercase BIP39).
+you can print it. Words are re-rendered in canonical form (lowercase BIP39 / PGP casing).
 
 ---
 
@@ -91,8 +79,8 @@ address in Decrediton and dcrwallet.
 
 dcr-ts provides:
 
-- **BLAKE-256 (r14)** — Decred hashes pubkeys with `blake256r14`, not SHA-256; also used
-  for the 15-word seed tweak.
+- **BLAKE-256 (r14)** — Decred hashes pubkeys and base58check checksums with `blake256r14`,
+  not SHA-256.
 - **RIPEMD-160** — `hash160 = ripemd160(blake256(pubkey))`.
 - **secp256k1** — via `@noble/curves` → compressed pubkeys.
 - **base58check** — Decred checksum = `blake256(blake256(payload))[:4]`.
@@ -100,36 +88,32 @@ dcr-ts provides:
   `base58check([0x22,0xde] ++ 0x00 ++ priv)` with the **single**-BLAKE-256 checksum (`Pm…`).
 - **BIP32/39/44** — HD derivation and mnemonics.
 
-The **Decred PGP seed encoding** and the **DCRDEX/Bison 15-word encoding** live in the app
-layer (`src/template.html`), built on those dcr-ts primitives. **QR codes** come from
-Project Nayuki's public-domain generator → crisp SVG.
+The **Decred PGP seed encoding** lives in the app layer (`src/template.html`), built on
+those dcr-ts primitives. **QR codes** come from Project Nayuki's public-domain generator
+→ crisp SVG.
 
 ### Verification — checked against canonical published vectors
-Both suites load the app's seed code straight out of `src/template.html` (via
-`test/load-app.js`), so they test the encoders, decoders and parser the page ships, and
-keep their own independent implementations as the oracles those are checked against.
+`test/verify.js` loads the app's seed code straight out of `src/template.html` (via
+`test/load-app.js`), so it tests the encoders, decoders and parser the page ships, and
+keeps its own independent implementations as the oracles those are checked against.
 
 - `test/verify.js` (**83/83**): PGP encode/decode, shipped and oracle, vs
   `dcrwallet/walletseed` vectors; full derivation (`master + CKD + hash160 + base58check +
   version bytes`) vs `dcrd/hdkeychain` `dprv`/`dpub` extended-key vectors (exact); the
   native reference address and WIF through the shipped derivation; the verify panel's
-  parser (`restoreFromInput`) across native, hex, 15-word and BIP39 input and its error
-  messages; secp256k1 generator; BIP39 Trezor vector; refusal of malformed helper
-  arguments; a known-answer QR matrix and horizontal-run SVG equivalence; frozen globals
-  and canonical BIP39 / PGP wordlists.
-- `test/verify15.js` (**10/10**): the shipped 15-word encoder and decoder agree with a
-  literal port of the `dcrdex client/mnemonic` Go bit-packing (1000 random cases) and decode
-  the **real** vector from `decred/libwallet` `dcr/dcr_test.go` (`"peace option follow …
-  silly"` → birthday `1740614400`, exact round-trip); plus the `STFifteenWords`
-  blake256-tweak derivation to the exact reference address.
+  parser (`restoreFromInput`) across BIP39 (12/15/18/21/24-word), native, and hex input
+  and its error messages; secp256k1 generator; 24-word and 12-word BIP39 Trezor vectors;
+  refusal of malformed helper arguments; a known-answer QR matrix and horizontal-run SVG
+  equivalence; frozen globals and canonical BIP39 / PGP wordlists.
 - `test/deliverable.js`: the committed `index.html` is byte for byte what the current
   sources build, and `README.md`'s `dcr-ts` version and size table match the build.
 
 Reference vectors:
+- BIP39 24-word `"abandon × 23 + art"` + passphrase `"TREZOR"` →
+  `DsmY2p2histnSL64jafPTWkKYe2dHHz5JJP` /
+  `PmQdXwtgRoMp2Tk62LuidV1ndS2puFbLoBq1WdVp4yQZiyEfCMXTc`.
 - Native seed `000102…1f` → `DsUobw8mjYbXT9BrrwkNt5NaUveJyqiBDtc` /
   `PmQemEJb6WZy33Lk2SccamHvXPovET3LxgFX7Q7pRiE6rg1e4GBPh`.
-- 15-word `"peace option follow minute useful proud orphan zero truck response satisfy
-  shell need chef silly"` → `DsXUwBFUZsGw6r1JXcAs2EFh6Ug51VDeWez` (birthday 2025-02-27).
 
 ---
 
@@ -157,7 +141,7 @@ code; keeping the crypto as a separate, vector-tested source is the whole point.
 ```
 npm install            # dev deps: dcr-ts (from npm), @noble/hashes, esbuild
 npm run build          # bundle the dcr-ts engine, then inline everything -> index.html
-npm test               # regenerates the bundle, runs both vector suites (93 checks),
+npm test               # regenerates the bundle, runs the vector suite (83 checks),
                        # then checks index.html against a fresh build
 ```
 
@@ -166,22 +150,21 @@ The individual steps, if you want them:
 ```
 npm run bundle         # src/dcr-engine.mjs (+ dcr-ts + noble/scure)  ->  src/engine.bundle.js
 node build.js          # src/template.html + engine.bundle + PGP list + fonts  ->  index.html
-node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet vectors (83/83)
-node test/verify15.js  # 15-word DCRDEX/Bison format vs canonical vectors (10/10)
+node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet/BIP39 vectors (83/83)
 node test/deliverable.js  # index.html matches a fresh build (and README figures match)
 ```
 
-`index.html` is 334,629 bytes. Just over half is the crypto engine (including the frozen
-2048-word BIP-0039 English list shared by BIP39 and the 15-word Bison codec); most of the
-rest is the two embedded fonts and the app itself:
+`index.html` is 328,807 bytes. Just over half is the crypto engine (including the frozen
+2048-word BIP-0039 English list); most of the rest is the two embedded fonts and the app
+itself:
 
 | part | bytes | |
 | --- | ---: | --- |
 | engine bundle | 171,413 | dcr-ts + `@noble` / `@scure` (incl. BIP39 wordlist), compiled by esbuild |
 | fonts | 71,632 | Space Grotesk + JetBrains Mono, base64 woff2 |
-| markup, CSS, app controller, QR, PGP word list | 90,800 | |
+| markup, CSS, app controller, QR, PGP word list | 84,978 | |
 | favicon | 784 | base64 SVG |
-| **total** | **334,629** | |
+| **total** | **328,807** | |
 
 Both generated files are deterministic — rebuilding from unchanged sources reproduces
 them byte for byte.
@@ -193,7 +176,7 @@ package.json             dev deps + build/test scripts
 build.js                 deterministic inliner (run from anywhere)
 bundle.mjs               esbuild wrapper that produces src/engine.bundle.js
 src/
-  template.html          markup + CSS + app controller (incl. PGP seed + Bison 15-word)
+  template.html          markup + CSS + app controller (incl. Decred PGP seed codec)
   dcr-engine.mjs         window.DCR + frozen BIP39_WORDLIST, backed by dcr-ts
   engine.bundle.js       generated by `npm run bundle` (git-ignored; not hand-edited)
   qrcode.js              vendored QR generator (Project Nayuki, public domain)
@@ -202,7 +185,6 @@ src/
 test/
   load-app.js            loads the engine, word lists, QR and the app's seed script as the page does
   verify.js              engine + app vectors (PGP, BIP32 dprv/dpub, parser, BIP39 Trezor, QR)
-  verify15.js            15-word vectors (literal Go port + libwallet real vector)
   deliverable.js         index.html == a fresh build of src/
 ```
 
@@ -211,8 +193,6 @@ test/
 ## Security model & caveats
 - Keys are generated **locally** with the platform CSPRNG and never transmitted.
 - Anyone holding the **WIF or the seed phrase/hex** controls the funds.
-- The 15-word format bakes in a creation-date "birthday" (day precision) for faster SPV
-  restore; it reveals roughly when the wallet was made but never affects the keys.
 - **Content-Security-Policy** (`default-src 'none'`) is embedded in the page, so the
   browser refuses every fetch, image, font, form post and connection to the network. It
   is defence in depth, not a seal: it allows inline script (the whole app is inline), and
@@ -222,7 +202,7 @@ test/
   to inject script into an intact copy; a modified copy can rewrite its own policy. The
   boundary that actually keeps keys secret is running the page **offline**.
 - **Startup self-test**: before anything can produce a key, the page re-derives the
-  canonical test vectors (native 33-word, 15-word Bison, BIP39+passphrase, and a
+  canonical test vectors (24-word and 12-word BIP39+passphrase, native 33-word, and a
   known-answer QR matrix). A truncated or corrupted copy of `index.html` fails loudly and
   disables itself instead of producing wrong keys: every control is disabled, and every
   path that generates, imports, verifies or copies keys refuses to run until the self-test

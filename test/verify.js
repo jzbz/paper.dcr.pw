@@ -175,11 +175,12 @@ function serialize(node, priv){
     (await rejection(() => DCR.restoreFromInput(swapped.join(' ')))).slice(0, 8), 'Word #4 ');
   check('more than 65 words is refused before decoding',
     (await rejection(() => DCR.restoreFromInput('aardvark adroitness '.repeat(33) + 'aardvark'))).slice(0, 14), 'Too many words');
-  check('unrecognized phrase: the message does not offer 15-word BIP39',
+  check('unrecognized phrase message lists BIP39 and Decred native',
     await rejection(() => DCR.restoreFromInput('one two three four five six seven eight nine ten eleven twelve')),
-    'Not a recognized Decred (33-word) or BIP39 (12/18/21/24-word) seed phrase. Check for typos or missing words.');
-  const r15 = await DCR.restoreFromInput('peace option follow minute useful proud orphan zero truck response satisfy shell need chef silly');
-  check('15 words -> Cake/DCRDEX/Bison', r15.kind + ' ' + r15.address + ' ' + r15.birthday, 'bison15 DsXUwBFUZsGw6r1JXcAs2EFh6Ug51VDeWez 1740614400');
+    'Not a recognized BIP39 (12/15/18/21/24-word) or Decred (33-word) seed phrase. Check for typos or missing words.');
+  const mn15 = await DCR.entropyToMnemonic(new Uint8Array(20));
+  const r15 = await DCR.restoreFromInput(mn15);
+  check('15-word standard BIP39 restores as bip39', r15.kind + ' / ' + r15.label, 'bip39 / BIP39 · 15 words');
 
   console.log('\n== BIP39 (existing engine) sanity: 12/15/24 word generation ==');
   for (const [strength, words] of [[128,12],[160,15],[256,24]]) {
@@ -190,12 +191,18 @@ function serialize(node, priv){
     check(`BIP39 ${words}w addr Ds`, wal.address.slice(0,2), 'Ds');
   }
 
-  console.log('\n== BIP39 Trezor seed vector (mnemonic->seed PBKDF2) ==');
+  console.log('\n== BIP39 Trezor seed vectors (24-word & 12-word mnemonic->seed PBKDF2) ==');
+  const trezor24Mn = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art';
+  const seed24 = await DCR.mnemonicToSeed(trezor24Mn, 'TREZOR');
+  check('trezor 24w seed', hex(seed24), 'bda85446c68413707090a52022edd26a1c9462295029f2e60cd7c4f2bbd3097170af7a4d73245cafa9c3cca8d561a7c3de6f5d4a10be8ed2a5e608d68f92fcc8');
+  const w24 = await DCR.walletFromMnemonic(trezor24Mn, 'TREZOR', 0);
+  check('trezor 24w address', w24.address, 'DsmY2p2histnSL64jafPTWkKYe2dHHz5JJP');
+  check('trezor 24w wif', w24.wif, 'PmQdXwtgRoMp2Tk62LuidV1ndS2puFbLoBq1WdVp4yQZiyEfCMXTc');
   const trezorMn = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
   const seed = await DCR.mnemonicToSeed(trezorMn, 'TREZOR');
-  check('trezor seed', hex(seed), 'c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04');
+  check('trezor 12w seed', hex(seed), 'c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e53495531f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04');
   const trezorAddr = 'Dsn1KktBp4eWd7JSPt1HYkLdPbgtEvqZLsj'; // the page's self-test value
-  check('trezor address', (await DCR.walletFromMnemonic(trezorMn, 'TREZOR', 0)).address, trezorAddr);
+  check('trezor 12w address', (await DCR.walletFromMnemonic(trezorMn, 'TREZOR', 0)).address, trezorAddr);
   // A spelling validateMnemonic accepts derives the wallet of its canonical form.
   const sloppy = '  ' + trezorMn.toUpperCase().split(' ').join('  \n ') + ' ';
   check('sloppy spelling validates', '' + (await DCR.validateMnemonic(sloppy)), 'true');
@@ -204,14 +211,13 @@ function serialize(node, priv){
   check('restoreFromInput BIP39 + passphrase', rb.label + ' ' + rb.address, 'BIP39 · 12 words + passphrase ' + trezorAddr);
   check('restoreFromInput BIP39 records passphrase', rb.passphrase + ' / ' + rb.passphraseUsed, 'TREZOR / true');
   check('restoreFromInput BIP39 bad checksum',
-    await rejection(() => DCR.restoreFromInput('abandon '.repeat(11) + 'abandon')),
-    'BIP39 checksum failed — double-check the 12 words and their order.');
+    await rejection(() => DCR.restoreFromInput('abandon '.repeat(23) + 'abandon')),
+    'BIP39 checksum failed — double-check the 24 words and their order.');
   const rNativePass = await DCR.restoreFromInput(mn, 'ignored-pass');
-  const r15Pass = await DCR.restoreFromInput('peace option follow minute useful proud orphan zero truck response satisfy shell need chef silly', 'ignored-pass');
   const rHexPass = await DCR.restoreFromInput(hex(seed32), 'ignored-pass');
   check('restoreFromInput flags ignored passphrase on non-BIP39 formats',
-    [rNativePass.passphraseIgnored, r15Pass.passphraseIgnored, rHexPass.passphraseIgnored].join(','),
-    'true,true,true');
+    [rNativePass.passphraseIgnored, rHexPass.passphraseIgnored].join(','),
+    'true,true');
 
   console.log('\n== engine helpers refuse malformed arguments instead of coercing them ==');
   check('hexToBytes non-hex', (await rejection(() => DCR.hexToBytes('gg'))).slice(0, 10), 'hexToBytes');
@@ -226,9 +232,6 @@ function serialize(node, priv){
   check('walletFromSeedBytes hardened index', (await rejection(() => DCR.walletFromSeedBytes(seed32, hk))).slice(0, 19), 'walletFromSeedBytes');
   check('encodeSeedMnemonic string seed', '' + ((await rejection(() => DCR.encodeSeedMnemonic('000102'))) !== 'resolved'), 'true');
   check('decodeSeedMnemonic non-array', '' + ((await rejection(() => DCR.decodeSeedMnemonic('aardvark'))) !== 'resolved'), 'true');
-  check('encode15Word string entropy', '' + ((await rejection(() => DCR.encode15Word('123456789012345678', 0))) !== 'resolved'), 'true');
-  check('encode15Word negative timestamp', '' + ((await rejection(() => DCR.encode15Word(new Uint8Array(18), -1))) !== 'resolved'), 'true');
-  check('decode15Word non-array', '' + ((await rejection(() => DCR.decode15Word('peace'))) !== 'resolved'), 'true');
   check('restoreFromInput non-string passphrase', '' + ((await rejection(() => DCR.restoreFromInput(trezorMn, null))) !== 'resolved'), 'true');
 
   console.log('\n== QR generator known answer & horizontal-run SVG equivalence ==');

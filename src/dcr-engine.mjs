@@ -75,10 +75,9 @@ async function derivePath(seed, indices) {
 
 // ---------- BIP39 (dcr-ts bundles the frozen English wordlist via @scure/bip39) ----------
 //
-// englishWordlist is exposed directly as window.BIP39_WORDLIST so the app's
-// 15-word Bison/Cake codec and BIP39 seed derivation read the exact same frozen
-// 2048-word array — eliminating a separate 13.6 KB wordlist copy and making
-// divergence between the two structurally impossible.
+// englishWordlist is exposed directly as window.BIP39_WORDLIST so the verify
+// panel's word-membership check and BIP39 seed derivation read the exact same
+// frozen 2048-word array without shipping a second copy.
 async function entropyToMnemonic(entropy) {
   return dcrEntropyToMnemonic(entropy);
 }
