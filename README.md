@@ -1,6 +1,6 @@
 # Decred Paper Wallet — `index.html`
 
-A **single, self-contained HTML file** — 326 KB, one file, nothing else — that generates
+A **single, self-contained HTML file** — 327 KB, one file, nothing else — that generates
 real, spendable Decred (DCR) mainnet paper wallets **entirely offline**. Open it in any
 modern browser — no server, no network, no runtime dependencies (everything is inlined).
 Save it to disk and run it air-gapped. It needs Chrome or Edge 93, Firefox 92 or Safari
@@ -73,7 +73,7 @@ consensus-critical byte format is verified byte-for-byte against
 from the audited [`@noble`](https://github.com/paulmillr/noble-curves) /
 [`@scure`](https://github.com/paulmillr/scure-bip39) packages that dcr-ts builds on. All
 of it is bundled by esbuild into the single offline `index.html`; nothing is fetched at
-runtime. dcr-ts comes from npm as [`dcr-ts@^0.4.0`](https://www.npmjs.com/package/dcr-ts),
+runtime. dcr-ts comes from npm as [`dcr-ts@^0.6.0`](https://www.npmjs.com/package/dcr-ts),
 pinned by hash in `package-lock.json`; it is published from CI on a signed tag, so the
 tarball carries an npm provenance attestation — `npm audit signatures` checks both the
 registry signature and the attestation. (Earlier versions hand-rolled this engine —
@@ -109,20 +109,21 @@ Both suites load the app's seed code straight out of `src/template.html` (via
 `test/load-app.js`), so they test the encoders, decoders and parser the page ships, and
 keep their own independent implementations as the oracles those are checked against.
 
-- `test/verify.js` (**64/64**): PGP encode/decode, shipped and oracle, vs
+- `test/verify.js` (**83/83**): PGP encode/decode, shipped and oracle, vs
   `dcrwallet/walletseed` vectors; full derivation (`master + CKD + hash160 + base58check +
   version bytes`) vs `dcrd/hdkeychain` `dprv`/`dpub` extended-key vectors (exact); the
   native reference address and WIF through the shipped derivation; the verify panel's
   parser (`restoreFromInput`) across native, hex, 15-word and BIP39 input and its error
   messages; secp256k1 generator; BIP39 Trezor vector; refusal of malformed helper
-  arguments; a known-answer QR matrix.
+  arguments; a known-answer QR matrix and horizontal-run SVG equivalence; frozen globals
+  and canonical BIP39 / PGP wordlists.
 - `test/verify15.js` (**10/10**): the shipped 15-word encoder and decoder agree with a
   literal port of the `dcrdex client/mnemonic` Go bit-packing (1000 random cases) and decode
   the **real** vector from `decred/libwallet` `dcr/dcr_test.go` (`"peace option follow …
   silly"` → birthday `1740614400`, exact round-trip); plus the `STFifteenWords`
   blake256-tweak derivation to the exact reference address.
 - `test/deliverable.js`: the committed `index.html` is byte for byte what the current
-  sources build, so a stale or hand-edited deliverable fails `npm test`.
+  sources build, and `README.md`'s `dcr-ts` version and size table match the build.
 
 Reference vectors:
 - Native seed `000102…1f` → `DsUobw8mjYbXT9BrrwkNt5NaUveJyqiBDtc` /
@@ -156,7 +157,7 @@ code; keeping the crypto as a separate, vector-tested source is the whole point.
 ```
 npm install            # dev deps: dcr-ts (from npm), @noble/hashes, esbuild
 npm run build          # bundle the dcr-ts engine, then inline everything -> index.html
-npm test               # regenerates the bundle, runs both vector suites (74 checks),
+npm test               # regenerates the bundle, runs both vector suites (93 checks),
                        # then checks index.html against a fresh build
 ```
 
@@ -165,21 +166,22 @@ The individual steps, if you want them:
 ```
 npm run bundle         # src/dcr-engine.mjs (+ dcr-ts + noble/scure)  ->  src/engine.bundle.js
 node build.js          # src/template.html + engine.bundle + PGP list + fonts  ->  index.html
-node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet vectors (64/64)
+node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet vectors (83/83)
 node test/verify15.js  # 15-word DCRDEX/Bison format vs canonical vectors (10/10)
-node test/deliverable.js  # index.html matches a fresh build
+node test/deliverable.js  # index.html matches a fresh build (and README figures match)
 ```
 
-`index.html` is 340,277 bytes. Just over half is the crypto engine; most of the rest is
-the two embedded fonts and the app itself:
+`index.html` is 334,629 bytes. Just over half is the crypto engine (including the frozen
+2048-word BIP-0039 English list shared by BIP39 and the 15-word Bison codec); most of the
+rest is the two embedded fonts and the app itself:
 
 | part | bytes | |
 | --- | ---: | --- |
-| engine bundle | 170,928 | dcr-ts + `@noble` / `@scure`, compiled by esbuild |
+| engine bundle | 171,413 | dcr-ts + `@noble` / `@scure` (incl. BIP39 wordlist), compiled by esbuild |
 | fonts | 71,632 | Space Grotesk + JetBrains Mono, base64 woff2 |
-| markup, CSS, app controller, QR, word lists | 96,933 | |
+| markup, CSS, app controller, QR, PGP word list | 90,800 | |
 | favicon | 784 | base64 SVG |
-| **total** | **340,277** | |
+| **total** | **334,629** | |
 
 Both generated files are deterministic — rebuilding from unchanged sources reproduces
 them byte for byte.
@@ -192,10 +194,9 @@ build.js                 deterministic inliner (run from anywhere)
 bundle.mjs               esbuild wrapper that produces src/engine.bundle.js
 src/
   template.html          markup + CSS + app controller (incl. PGP seed + Bison 15-word)
-  dcr-engine.mjs         window.DCR engine, backed by dcr-ts (byte-exact with dcrd)
+  dcr-engine.mjs         window.DCR + frozen BIP39_WORDLIST, backed by dcr-ts
   engine.bundle.js       generated by `npm run bundle` (git-ignored; not hand-edited)
   qrcode.js              vendored QR generator (Project Nayuki, public domain)
-  bip39-wordlist.js      the 2048-word BIP-0039 English list (used by the 15-word encoder)
   pgp-words.json         the 512-word Decred PGP list (byte-exact from dcrwallet)
   fonts/*.woff2          Space Grotesk + JetBrains Mono (latin subset, base64'd at build)
 test/

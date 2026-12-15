@@ -14,6 +14,7 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(data:font/woff2;base64,__FONT_MONO_B64__) format('woff2');}
 
 *{box-sizing:border-box;}
+html{color-scheme:dark;}
 html,body{margin:0;padding:0;background:#05100f;}
 ::selection{background:rgba(46,216,167,.3);}
 
@@ -37,7 +38,7 @@ html,body{margin:0;padding:0;background:#05100f;}
 
 #app{position:relative;min-height:100vh;width:100%;overflow:hidden;background:var(--bg);font-family:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e9f6f1;}
 #aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
-.blob{position:absolute;border-radius:50%;}
+.blob{position:absolute;border-radius:50%;will-change:transform;}
 .blob1{top:-18%;left:-6%;width:62vw;height:62vw;filter:blur(90px);opacity:.55;background:var(--glow1);animation:auroraA 19s ease-in-out infinite;}
 .blob2{bottom:-22%;right:-8%;width:55vw;height:55vw;filter:blur(100px);opacity:.5;background:var(--glow2);animation:auroraB 23s ease-in-out infinite;}
 .blob3{top:24%;right:18%;width:34vw;height:34vw;filter:blur(110px);opacity:.32;background:var(--glow3);animation:auroraC 27s ease-in-out infinite;}
@@ -57,14 +58,16 @@ html,body{margin:0;padding:0;background:#05100f;}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent-glow);flex:none;}
 .fatal{display:none;margin:0 0 22px;padding:14px 18px;border-radius:14px;background:rgba(255,158,138,.12);border:1px solid rgba(255,158,138,.4);color:#ffb5a6;font-size:13.5px;line-height:1.55;}
 #app.dead .fatal{display:block;}
-.btn:disabled,.copybtn:disabled{opacity:.45;cursor:not-allowed;filter:none;}
+.btn:disabled,.copybtn:disabled,.linkbtn:disabled{opacity:.45;cursor:not-allowed;filter:none;}
+button:focus-visible,.vhead:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .noscript-msg{margin:24px;padding:16px 20px;border-radius:14px;background:rgba(255,158,138,.12);border:1px solid rgba(255,158,138,.4);color:#ffb5a6;font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;}
 
 /* panels */
 .panel{position:relative;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(var(--blur)) saturate(1.15);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.15);}
-.controls{padding:22px 24px 42px;border-radius:20px;box-shadow:0 24px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:22px;}
-.controls-row{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;}
-.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(220,242,235,.45);margin-bottom:9px;}
+.controls{padding:22px 24px;border-radius:20px;box-shadow:0 24px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:22px;}
+.controls-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 26px;flex-wrap:wrap;}
+.controls-left{display:flex;gap:20px 26px;flex-wrap:wrap;align-items:flex-start;}
+.lbl{font-size:11px;line-height:14px;text-transform:uppercase;letter-spacing:.12em;color:rgba(220,242,235,.45);margin-bottom:9px;}
 .lbl .soft{text-transform:none;letter-spacing:0;opacity:.7;}
 .seg{display:inline-flex;padding:4px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);gap:2px;flex-wrap:wrap;}
 .seg button{padding:9px 15px;border:none;border-radius:9px;cursor:pointer;font-family:'Space Grotesk';font-weight:500;font-size:13.5px;transition:all .18s;background:transparent;color:rgba(220,242,235,.6);}
@@ -74,7 +77,9 @@ input.text{width:230px;padding:11px 14px;border-radius:11px;background:rgba(0,0,
 input.text:focus{border-color:var(--accent-border);}
 input.text:disabled{opacity:.4;cursor:not-allowed;}
 .pass-wrap{position:relative;}
-.pass-note{position:absolute;top:100%;left:0;margin-top:7px;font-size:11px;color:rgba(220,242,235,.4);max-width:300px;line-height:1.4;}
+.pass-note{margin-top:7px;font-size:11px;color:rgba(220,242,235,.4);max-width:280px;line-height:1.4;}
+.pass-note.pending{color:#ffb5a6;}
+#genBtn{margin-top:23px;}
 .btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:'Space Grotesk';font-weight:600;font-size:14.5px;border-radius:12px;transition:filter .15s, background .15s;}
 .btn-primary{padding:13px 22px;border:1px solid var(--accent-border);background:var(--accent-fill);color:#04130e;box-shadow:0 12px 30px -10px var(--accent-glow);}
 .btn-primary:hover{filter:brightness(1.08);}
@@ -111,11 +116,11 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 .qr svg{width:100%;height:100%;display:block;}
 .qrcap{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(220,242,235,.4);}
 .qrcap.coral{color:rgba(255,158,138,.45);}
-.secret{filter:blur(8px);transition:filter .25s;}
-#app.revealed .secret{filter:none;}
-.seedgrid{position:relative;}
-.chip{display:inline-flex;align-items:center;gap:9px;padding:10px 14px 10px 11px;margin:0 9px 9px 0;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.08);min-width:128px;}
-.chip .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);opacity:.85;min-width:20px;text-align:right;}
+.secret{filter:blur(8px);transition:filter .25s;-webkit-user-select:none;user-select:none;}
+#app.revealed .secret{filter:none;-webkit-user-select:text;user-select:text;}
+.seedgrid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:9px;}
+.chip{display:flex;align-items:center;gap:9px;padding:10px 13px 10px 11px;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.08);min-width:0;}
+.chip .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);opacity:.85;min-width:20px;text-align:right;flex:none;}
 .chip .w{font-family:'JetBrains Mono',monospace;font-size:14px;color:#eafdf6;}
 
 /* actions + notes */
@@ -126,7 +131,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 .note{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);}
 .note h4{font-size:13.5px;font-weight:600;margin:0 0 7px;color:#eafdf6;}
 .note p{font-size:12.5px;line-height:1.55;color:rgba(220,242,235,.55);margin:0;}
-.note a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent-border);cursor:pointer;}
+.linkbtn{background:none;border:none;border-bottom:1px dotted var(--accent-border);padding:0;font:inherit;color:var(--accent);cursor:pointer;}
 
 /* verify panel */
 .verify{margin-top:22px;border-radius:20px;padding:0;overflow:hidden;}
@@ -148,29 +153,44 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 .vfield .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:rgba(220,242,235,.4);margin-bottom:5px;}
 .vfield .v{font-family:'JetBrains Mono',monospace;font-size:14px;word-break:break-all;color:#eafdf6;}
 .vfield .v.coral{color:#ffe9e3;}
-#app.vrevealed .vsecret{filter:none;}
-.vsecret{filter:blur(7px);transition:filter .25s;}
+.vwarn{padding:10px 14px;margin-bottom:14px;border-radius:10px;background:rgba(255,158,138,.1);border:1px solid rgba(255,158,138,.28);color:#ffb5a6;font-size:12.5px;line-height:1.45;}
+#app.vrevealed .vsecret{filter:none;-webkit-user-select:text;user-select:text;}
+.vsecret{filter:blur(7px);transition:filter .25s;-webkit-user-select:none;user-select:none;}
 .smallbtn{padding:7px 13px;border-radius:9px;font-size:12px;}
 
+@media (max-width:920px){
+  #genBtn{margin-top:0;}
+}
 @media (max-width:720px){
-  .crow{grid-template-columns:1fr;}
+  .wrap{padding:24px 16px 56px;}
+  .controls{padding:18px;}
+  .crow{grid-template-columns:1fr;padding:22px 18px;gap:20px;}
   .qrwrap{align-items:flex-start;}
+  .seedgrid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));}
   .meta{margin-left:0;width:100%;}
+  .vhead{padding:16px 18px;flex-wrap:wrap;}
+  .vbody{padding:0 18px 18px;}
   .vok{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  .blob,.spinner{animation:none !important;}
+  .secret,.vsecret,.vhead .chev,.seg button,.btn,.copybtn{transition:none !important;}
 }
 
 /* ---------- print sheet ---------- */
 #printsheet{display:none;}
 @media print{
+  :root{color-scheme:light;}
   html,body{background:#fff !important;}
-  #app{display:none !important;}
-  #printsheet{display:block !important;font-family:'Space Grotesk',system-ui,sans-serif;color:#08110f;background:#fff;padding:6mm;}
+  body.print-ready #app{display:none !important;}
+  body.print-ready #printsheet{display:block !important;font-family:'Space Grotesk',system-ui,sans-serif;color:#08110f;background:#fff;padding:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body:not(.print-ready) #aurora{display:none !important;}
   @page{margin:12mm;size:portrait;}
 }
 .ps-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0c1f1a;padding-bottom:10px;margin-bottom:18px;}
 .ps-mark{width:34px;height:34px;}
 .ps-mark svg{width:100%;height:100%;display:block;border-radius:7px;}
-.ps-box{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:16px;border-radius:10px;}
+.ps-box{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:16px;border-radius:10px;break-inside:avoid;page-break-inside:avoid;}
 .ps-box.pub{border:1.5px solid #cfe0da;align-items:center;}
 .ps-box.priv{border:1.5px solid #f0cfc7;background:#fdf6f4;}
 .ps-qr{width:150px;height:150px;padding:8px;background:#fff;}
@@ -208,26 +228,26 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     <!-- controls -->
     <section class="panel controls">
       <div class="controls-row">
-        <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;">
+        <div class="controls-left">
           <div>
             <div class="lbl">Seed format</div>
             <div class="seg" id="fmtGroup" role="group" aria-label="Seed format">
-              <button data-fmt="native33" aria-pressed="true">Decred<span class="sub">33 words · native</span></button>
-              <button data-fmt="bison15" aria-pressed="false">Cake · Bison<span class="sub">15 words</span></button>
-              <button data-fmt="bip39-12" aria-pressed="false">BIP39<span class="sub">12 words</span></button>
-              <button data-fmt="bip39-24" aria-pressed="false">BIP39<span class="sub">24 words</span></button>
-              <button data-fmt="hex" aria-pressed="false">Hex seed<span class="sub">raw 32 bytes</span></button>
+              <button type="button" data-fmt="native33" aria-pressed="true">Decred<span class="sub">33 words · native</span></button>
+              <button type="button" data-fmt="bison15" aria-pressed="false">Cake · Bison<span class="sub">15 words</span></button>
+              <button type="button" data-fmt="bip39-12" aria-pressed="false">BIP39<span class="sub">12 words</span></button>
+              <button type="button" data-fmt="bip39-24" aria-pressed="false">BIP39<span class="sub">24 words</span></button>
+              <button type="button" data-fmt="hex" aria-pressed="false">Hex seed<span class="sub">raw 32 bytes</span></button>
             </div>
           </div>
           <div>
             <div class="lbl">Passphrase <span class="soft" id="passWordHint">(optional 25th word)</span></div>
             <div class="pass-wrap">
-              <input id="pass" class="text" placeholder="leave blank for none" spellcheck="false" autocomplete="off" />
+              <input id="pass" class="text" placeholder="leave blank for none" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" />
               <div class="pass-note" id="passNote" style="display:none;">Native Decred seeds don't use a passphrase — the words are the seed.</div>
             </div>
           </div>
         </div>
-        <button class="btn btn-primary" id="genBtn"><span class="spinner"></span><span id="genLabel">Generate</span></button>
+        <button type="button" class="btn btn-primary" id="genBtn"><span class="spinner"></span><span id="genLabel">Generate</span></button>
       </div>
     </section>
 
@@ -244,7 +264,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
           </div>
           <div class="keyval" id="addr">—</div>
           <div class="btnbar">
-            <button class="copybtn" id="copyAddr" data-copy="addr">⧉ Copy address</button>
+            <button type="button" class="copybtn" id="copyAddr" data-copy="addr">⧉ Copy address</button>
             <span class="pathchip" id="path">m/44'/42'/0'/0/0</span>
           </div>
         </div>
@@ -263,8 +283,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
           </div>
           <div class="keyval coral secret" id="wif">—</div>
           <div class="btnbar">
-            <button class="copybtn" id="revealBtn">👁 Reveal secrets</button>
-            <button class="copybtn danger" id="copyWif" data-copy="wif">⧉ Copy private key</button>
+            <button type="button" class="copybtn" id="revealBtn" aria-pressed="false">👁 Reveal secrets</button>
+            <button type="button" class="copybtn danger" id="copyWif" data-copy="wif">⧉ Copy private key</button>
           </div>
         </div>
         <div class="qrwrap">
@@ -283,15 +303,15 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
         <div class="keyval coral secret" id="seedHex" style="display:none;font-size:15px;"></div>
         <div id="bdayLine" style="display:none;margin-top:12px;font-size:12px;color:rgba(220,242,235,.5);font-family:'JetBrains Mono',monospace;">Wallet birthday <span id="bdayVal" style="color:var(--accent);"></span> — encoded in the seed for fast SPV restore.</div>
         <div class="btnbar">
-          <button class="copybtn danger" id="copySeed" data-copy="seed">⧉ Copy seed phrase</button>
+          <button type="button" class="copybtn danger" id="copySeed" data-copy="seed">⧉ Copy seed phrase</button>
         </div>
       </div>
     </section>
 
     <!-- actions -->
     <div class="actions">
-      <button class="btn btn-primary" id="printBtn"><span style="font-size:16px;">⎙</span> Print paper wallet</button>
-      <button class="btn btn-ghost" id="newBtn">↻ New wallet</button>
+      <button type="button" class="btn btn-primary" id="printBtn"><span style="font-size:16px;">⎙</span> Print paper wallet</button>
+      <button type="button" class="btn btn-ghost" id="newBtn">↻ New wallet</button>
       <div class="meta" id="meta">Decred mainnet · secp256k1 · blake256r14</div>
     </div>
 
@@ -306,10 +326,11 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
         <div class="lbl">Seed phrase or hex seed</div>
         <textarea class="varea" id="vInput" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste a 33-word Decred phrase, a 15-word Cake / DCRDEX / Bison phrase, a 12 / 24-word BIP39 phrase, or a hex seed…"></textarea>
         <div class="vrow">
-          <input id="vPass" class="text" style="flex:1;min-width:260px;width:auto;" placeholder="BIP39 passphrase (optional)" spellcheck="false" autocomplete="off" autocapitalize="off" />
-          <button class="btn btn-primary" id="vCheck" style="padding:11px 20px;">Check seed</button>
+          <input id="vPass" class="text" style="flex:1;min-width:240px;width:auto;" placeholder="BIP39 passphrase (optional)" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" />
+          <button type="button" class="btn btn-primary" id="vCheck" style="padding:11px 20px;">Check seed</button>
+          <button type="button" class="btn btn-ghost" id="vClear" style="padding:11px 16px;">Clear</button>
         </div>
-        <div class="vresult" id="vResult"></div>
+        <div class="vresult" id="vResult" aria-live="polite"></div>
       </div>
     </section>
 
@@ -317,7 +338,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     <div class="notes">
       <div class="note">
         <h4>Generate offline</h4>
-        <p>For real funds, save this page and run it on an air-gapped machine. Keys are generated locally with your browser's secure RNG and never transmitted.</p>
+        <p>For real funds, save this page (HTML Only) and run it on an air-gapped machine. Keys are generated locally with your browser's secure RNG and never transmitted.</p>
       </div>
       <div class="note">
         <h4>Print, don't screenshot</h4>
@@ -325,7 +346,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       </div>
       <div class="note">
         <h4>Verify before funding</h4>
-        <p>Send a small test amount first. Re-enter your seed in the <a id="verifyLink">verify tool</a> above, or import it into a Decred wallet, to confirm you control the address.</p>
+        <p>Send a small test amount first. Re-enter your seed in the <button type="button" class="linkbtn" id="verifyLink">verify tool</button> above, or import it into a Decred wallet, to confirm you control the address.</p>
       </div>
     </div>
   </div>
@@ -365,8 +386,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 
 <!-- ====================== engines (vendored, offline) ====================== -->
 <script>/*__ENGINE__*/</script>
-<script>/*__BIP39__*/</script>
-<script>window.PGP_WORDLIST = /*__PGPWORDS__*/;</script>
+<script>window.PGP_WORDLIST = Object.freeze(/*__PGPWORDS__*/);</script>
 <script>/*__QR__*/</script>
 
 <!-- native Decred (PGP word list) seed extensions to window.DCR -->
@@ -383,6 +403,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   async function sha256d(b){ return await sha256(await sha256(b)); }
 
   async function encodeSeedMnemonic(seed){
+    if (!(seed instanceof Uint8Array) || seed.length < 1) throw E('Decred seed must be a non-empty Uint8Array.');
     var cks = (await sha256d(seed))[0];
     var out = [];
     for (var i=0;i<seed.length;i++){ var bb = seed[i]*2; if (i%2!==0) bb++; out.push(W[bb]); }
@@ -390,9 +411,10 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     return out.join(' ');
   }
   async function decodeSeedMnemonic(words){
+    if (!Array.isArray(words)) throw E('Decred seed words must be an array.');
     var out = [];
     for (var k=0;k<words.length;k++){
-      var w = (words[k]||'').trim(); if (!w) continue;
+      var w = (typeof words[k] === 'string' ? words[k] : '').trim(); if (!w) continue;
       var i = IDX[w.toLowerCase()];
       if (i === undefined) throw E('“'+w+'” is not in the Decred word list.');
       if ((i%2) !== (out.length%2)) throw E('Word #'+(out.length+1)+' (“'+w+'”) is out of position — a word may be missing or swapped.');
@@ -407,10 +429,12 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 
   // m/44'/42'/0'/0/index derived directly from raw seed bytes (no PBKDF2)
   async function walletFromSeedBytes(seed, index){
-    index = index|0;
+    if (index === undefined) index = 0;
+    if (!Number.isInteger(index) || index < 0 || index >= 0x80000000)
+      throw E('walletFromSeedBytes: index must be an integer in 0..2147483647.');
     var H = 0x80000000;
     var node = await DCR.derivePath(seed, [44+H, 42+H, 0+H, 0, index]);
-    var priv = node.key, pub = DCR.pubFromPriv(priv);
+    var priv = node.key, pub = node.pub;
     return {
       privHex: DCR.bytesToHex(priv),
       wif: DCR.wifFromPriv(priv),
@@ -447,7 +471,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   function concatBytes(a, b){ var o = new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
 
   async function encode15Word(entropy, unixSecs){
-    if (entropy.length !== BISON_ENT) throw E('Bison/Cake seed entropy must be 18 bytes.');
+    if (!(entropy instanceof Uint8Array) || entropy.length !== BISON_ENT) throw E('Bison/Cake seed entropy must be 18 bytes.');
+    if (typeof unixSecs !== 'number' || !Number.isFinite(unixSecs) || unixSecs < 0) throw E('Bison/Cake seed timestamp must be a non-negative number.');
     var days = Math.floor(unixSecs / BISON_SPD) & 0xffff;
     var buf = new Uint8Array(21);
     buf.set(entropy, 0); buf[18] = (days >> 8) & 0xff; buf[19] = days & 0xff;
@@ -459,11 +484,12 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     return words.join(' ');
   }
   async function decode15Word(words){
-    if (words.length !== 15) throw E('A Cake / DCRDEX / Bison seed is exactly 15 words.');
+    if (!Array.isArray(words) || words.length !== 15) throw E('A Cake / DCRDEX / Bison seed is exactly 15 words.');
     var bits = '';
     for (var k=0;k<15;k++){
-      var v = WLBIDX[(words[k]||'').toLowerCase()];
-      if (v === undefined) throw E('“'+words[k]+'” is not in the BIP39 word list.');
+      var raw = typeof words[k] === 'string' ? words[k] : String(words[k] || '');
+      var v = WLBIDX[raw.toLowerCase()];
+      if (v === undefined) throw E('“'+raw+'” is not in the BIP39 word list.');
       bits += v.toString(2).padStart(11, '0');
     }
     bits += '000'; // pad 165 -> 168 bits
@@ -492,8 +518,9 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   var BIP39_COUNTS = {12:1,18:1,21:1,24:1};
 
   async function restoreFromInput(text, passphrase){
-    passphrase = passphrase || '';
-    var trimmed = (text||'').trim().replace(/\s+/g,' ');
+    if (passphrase === undefined) passphrase = '';
+    if (typeof passphrase !== 'string') throw E('Passphrase must be a string.');
+    var trimmed = (typeof text === 'string' ? text : '').trim().replace(/\s+/g,' ');
     if (!trimmed) throw E('Enter a seed phrase or hex seed.');
     var tokens = trimmed.split(' ');
     // No format accepted here is longer than a 64-byte native seed (65 words); refuse
@@ -507,7 +534,9 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       if (h.length/2 < 16 || h.length/2 > 64) throw E('A hex seed must be 16–64 bytes (32–128 hex chars).');
       var seedH = DCR.hexToBytes(h);
       var wh = await walletFromSeedBytes(seedH, 0);
-      wh.kind = 'hex'; wh.seedHex = h; wh.mnemonic = null; wh.words = null; wh.label = 'Decred seed (hex · ' + (h.length/2) + ' bytes)';
+      wh.kind = 'hex'; wh.seedHex = h; wh.mnemonic = null; wh.words = null;
+      wh.passphraseIgnored = !!passphrase;
+      wh.label = 'Decred seed (hex · ' + (h.length/2) + ' bytes)';
       return wh;
     }
 
@@ -521,7 +550,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       var canon15 = await encode15Word(dec.entropy, dec.unixSecs);
       var w15 = await walletFrom15Entropy(dec.entropy);
       w15.kind = 'bison15'; w15.mnemonic = canon15; w15.words = canon15.split(' ');
-      w15.birthday = dec.unixSecs;
+      w15.birthday = dec.unixSecs; w15.entropyHex = DCR.bytesToHex(dec.entropy);
+      w15.passphraseIgnored = !!passphrase;
       w15.label = 'Cake · DCRDEX · Bison · 15 words';
       return w15;
     }
@@ -541,6 +571,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
           var wn = await walletFromSeedBytes(seed, 0);
           var canonN = await encodeSeedMnemonic(seed); // canonical PGP casing
           wn.kind = 'native'; wn.mnemonic = canonN; wn.words = canonN.split(' ');
+          wn.seedHex = DCR.bytesToHex(seed);
+          wn.passphraseIgnored = !!passphrase;
           wn.label = 'Decred native · ' + tokens.length + ' words';
           return wn;
         }
@@ -553,10 +585,15 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 
     // BIP39 path
     var valid = await DCR.validateMnemonic(trimmed);
-    if (!valid) throw E('Not a recognized Decred (33-word) or BIP39 (12/18/21/24-word) seed phrase. Check for typos or missing words.');
+    if (!valid){
+      var allBip39 = BIP39_COUNTS[tokens.length] && tokens.every(function(t){ return WLBIDX[t.toLowerCase()] !== undefined; });
+      if (allBip39) throw E('BIP39 checksum failed — double-check the ' + tokens.length + ' words and their order.');
+      throw E('Not a recognized Decred (33-word) or BIP39 (12/18/21/24-word) seed phrase. Check for typos or missing words.');
+    }
     var lower = trimmed.toLowerCase();
     var wb = await DCR.walletFromMnemonic(lower, passphrase, 0);
     wb.kind = 'bip39'; wb.mnemonic = lower; wb.words = lower.split(' ');
+    wb.passphrase = passphrase;
     wb.passphraseUsed = !!passphrase;
     wb.label = 'BIP39 · ' + tokens.length + ' words' + (passphrase ? ' + passphrase' : '');
     return wb;
@@ -572,6 +609,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   DCR.walletFrom15Entropy = walletFrom15Entropy;
   DCR.generate15Word = generate15Word;
   DCR.restoreFromInput = restoreFromInput;
+  Object.freeze(DCR);
 })();
 </script>
 
@@ -638,13 +676,30 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     if (fmt === 'bip39-24') return '(optional 25th word)';
     return '(optional)';
   }
-  function applyPassphraseUI(fmt){
+  function applyPassphraseUI(fmt, customWordHint){
     var bip = isBip39(fmt);
-    $('pass').disabled = !bip;
-    var note = passNoteFor(fmt);
-    $('passNote').textContent = note;
-    $('passNote').style.display = note ? 'block' : 'none';
-    $('passWordHint').textContent = passWordHint(fmt);
+    $('pass').disabled = !bip || !usable();
+    $('passWordHint').textContent = customWordHint || passWordHint(fmt);
+    syncPassphraseNote(fmt);
+  }
+  function syncPassphraseNote(fmt){
+    var el = $('passNote');
+    if (!isBip39(fmt)){
+      var note = passNoteFor(fmt);
+      el.classList.remove('pending');
+      el.textContent = note;
+      el.style.display = note ? 'block' : 'none';
+      return;
+    }
+    var w = state.wallet;
+    var dirty = !!(w && w.kind === 'bip39' && state.passphrase !== (w.passphrase || ''));
+    el.classList.toggle('pending', dirty);
+    el.textContent = dirty
+      ? (state.passphrase
+          ? 'Press Enter or click Generate for a new wallet with this passphrase.'
+          : 'Press Enter or click Generate for a new wallet without a passphrase.')
+      : '';
+    el.style.display = dirty ? 'block' : 'none';
   }
   function metaFor(w){
     var f = w.kind === 'native' ? 'Decred native ' + w.words.length + '-word'
@@ -690,10 +745,18 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     }
   }
 
-  // Wipe every field renderWallet fills, so a failed generate cannot leave a
-  // stale wallet on screen looking like a fresh one.
+  function setWalletActionsEnabled(on){
+    var ids = ['printBtn','revealBtn','copyAddr','copyWif','copySeed'];
+    for (var i=0;i<ids.length;i++){ var el = $(ids[i]); if (el) el.disabled = !on; }
+    document.body.classList.toggle('print-ready', !!on);
+  }
+
+  // Wipe every field renderWallet fills, so a failed generate (or a DOM snapshot
+  // saved from an online browser via "Webpage, Complete") cannot leave a stale
+  // wallet on screen or on the print sheet.
   function clearWallet(){
     setRevealed(false);
+    setWalletActionsEnabled(false);
     var blank = ['addr','wif','path','seedTitle','seedNote','meta','seedHex','ps_addr','ps_wif','ps_fmt'];
     for (var i=0;i<blank.length;i++){ var el = $(blank[i]); if (el) el.textContent = '—'; }
     var empty = ['qrAddr','qrWif','seedGrid','ps_words','ps_qraddr','ps_qrwif'];
@@ -703,7 +766,9 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   }
 
   function renderWallet(){
-    var w = state.wallet; if (!w) return;
+    var w = state.wallet; if (!w || !usable()) return;
+    setWalletActionsEnabled(true);
+    syncPassphraseNote(state.format);
     $('addr').textContent = w.address;
     $('wif').textContent = w.wif;
     $('path').textContent = w.path;
@@ -759,13 +824,24 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     $('genLabel').textContent = 'Generate';
   }
 
+  function nextPaint(){
+    return new Promise(function(resolve){
+      if (typeof requestAnimationFrame === 'function')
+        requestAnimationFrame(function(){ setTimeout(resolve, 0); });
+      else setTimeout(resolve, 0);
+    });
+  }
+
   async function generate(){
     if (!usable()) return;
     var seq = ++walletSeq, fmt = state.format, passphrase = state.passphrase;
+    var hadWallet = !!state.wallet;
+    highlightFormat(fmt);
+    applyPassphraseUI(fmt);
     app.classList.add('gen');
     setRevealed(false);
     $('genLabel').textContent = 'Generating…';
-    await new Promise(function(r){ setTimeout(r, 180); }); // let spinner paint
+    if (hadWallet) await nextPaint(); // paint spinner before synchronous crypto
     try {
       if (seq !== walletSeq) return;
       var w;
@@ -775,6 +851,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       else {
         w = await window.DCR.generateWallet(strengthFor(fmt), passphrase);
         w.kind = 'bip39'; w.words = w.mnemonic.split(' ');
+        w.passphrase = passphrase;
         w.passphraseUsed = !!passphrase;
       }
       if (seq !== walletSeq || !usable()) return;
@@ -806,8 +883,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   }
   function setFormat(fmt){
     state.format = fmt;
-    var btns = $('fmtGroup').querySelectorAll('button');
-    for (var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-fmt') === fmt ? 'true' : 'false');
+    highlightFormat(fmt);
     applyPassphraseUI(fmt);
     generate();
   }
@@ -817,9 +893,9 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     for (var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-fmt') === fmt ? 'true' : 'false');
   }
   function kindToFormat(w){
-    if (w.kind === 'native') return 'native33';
+    if (w.kind === 'native') return w.words && w.words.length === 33 ? 'native33' : null;
     if (w.kind === 'bison15') return 'bison15';
-    if (w.kind === 'hex') return 'hex';
+    if (w.kind === 'hex') return w.seedHex && w.seedHex.length === 64 ? 'hex' : null;
     if (w.kind === 'bip39') return w.words && w.words.length === 12 ? 'bip39-12' : (w.words && w.words.length === 24 ? 'bip39-24' : null);
     return null;
   }
@@ -830,10 +906,17 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     endGenerating();
     state.wallet = res;
     var fmt = kindToFormat(res);
-    if (fmt){
-      state.format = fmt;
+    if (res.kind === 'bip39'){
+      state.passphrase = res.passphrase || '';
+      $('pass').value = state.passphrase;
+      state.format = fmt || 'bip39-24';
       highlightFormat(fmt);
-      applyPassphraseUI(fmt);
+      var customHint = fmt ? null : '(optional ' + ((res.words ? res.words.length : 24) + 1) + 'th word)';
+      applyPassphraseUI(state.format, customHint);
+    } else {
+      state.format = fmt || (res.kind === 'native' ? 'native33' : res.kind === 'hex' ? 'hex' : 'bison15');
+      highlightFormat(fmt);
+      applyPassphraseUI(state.format);
     }
     setRevealed(false);
     renderWallet();
@@ -842,8 +925,10 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
 
   // Keep the blur state and the reveal button's label in sync everywhere.
   function setRevealed(on){
-    app.classList.toggle('revealed', !!on);
-    $('revealBtn').textContent = on ? '🙈 Hide secrets' : '👁 Reveal secrets';
+    var rev = !!on;
+    app.classList.toggle('revealed', rev);
+    $('revealBtn').setAttribute('aria-pressed', rev ? 'true' : 'false');
+    $('revealBtn').textContent = rev ? '🙈 Hide secrets' : '👁 Reveal secrets';
   }
 
   function flashCopied(btn, ok){
@@ -878,8 +963,13 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     var left = document.createElement('div'); left.style.minWidth = '0';
     var kind = document.createElement('div'); kind.className = 'vkind'; kind.textContent = res.label;
     left.appendChild(kind);
+    if (res.passphraseIgnored){
+      var warn = document.createElement('div'); warn.className = 'vwarn';
+      warn.textContent = '⚠ Passphrase ignored — only BIP39 seeds use a derivation passphrase.';
+      left.appendChild(warn);
+    }
     var impBar = document.createElement('div'); impBar.style.margin = '2px 0 14px';
-    var imp = document.createElement('button'); imp.className = 'btn btn-primary';
+    var imp = document.createElement('button'); imp.type = 'button'; imp.className = 'btn btn-primary';
     imp.style.cssText = 'padding:10px 18px;font-size:13.5px;';
     imp.textContent = '↑ Use as paper wallet';
     imp.addEventListener('click', function(){ importWallet(res); });
@@ -893,12 +983,21 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     var wv = document.createElement('div'); wv.className = 'v coral vsecret'; wv.textContent = res.wif;
     wf.appendChild(wk); wf.appendChild(wv);
     var bar = document.createElement('div'); bar.className = 'btnbar'; bar.style.marginTop = '12px';
-    var rev = document.createElement('button'); rev.className = 'copybtn smallbtn'; rev.textContent = '👁 Reveal key';
-    rev.addEventListener('click', function(){ app.classList.toggle('vrevealed'); rev.textContent = app.classList.contains('vrevealed') ? '🙈 Hide key' : '👁 Reveal key'; });
-    var cp = document.createElement('button'); cp.className = 'copybtn danger smallbtn'; cp.textContent = '⧉ Copy address';
+    var rev = document.createElement('button'); rev.type = 'button'; rev.className = 'copybtn smallbtn';
+    rev.setAttribute('aria-pressed', 'false'); rev.textContent = '👁 Reveal key';
+    rev.addEventListener('click', function(){
+      if (!usable()) return;
+      var on = app.classList.toggle('vrevealed');
+      rev.setAttribute('aria-pressed', on ? 'true' : 'false');
+      rev.textContent = on ? '🙈 Hide key' : '👁 Reveal key';
+    });
+    var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'copybtn smallbtn'; cp.textContent = '⧉ Copy address';
     cp.setAttribute('data-label', '⧉ Copy address');
-    cp.addEventListener('click', function(){ copyText(res.address).then(function(ok){ flashCopied(cp, ok); }); });
-    bar.appendChild(rev); bar.appendChild(cp);
+    cp.addEventListener('click', function(){ if (!usable()) return; copyText(res.address).then(function(ok){ flashCopied(cp, ok); }); });
+    var cpWif = document.createElement('button'); cpWif.type = 'button'; cpWif.className = 'copybtn danger smallbtn'; cpWif.textContent = '⧉ Copy private key';
+    cpWif.setAttribute('data-label', '⧉ Copy private key');
+    cpWif.addEventListener('click', function(){ if (!usable()) return; copyText(res.wif).then(function(ok){ flashCopied(cpWif, ok); }); });
+    bar.appendChild(rev); bar.appendChild(cp); bar.appendChild(cpWif);
     wf.appendChild(bar);
     left.appendChild(wf);
     ok.appendChild(left);
@@ -924,6 +1023,11 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     $('vResult').innerHTML = '';
     app.classList.remove('vrevealed');
   }
+  function clearVerify(){
+    $('vInput').value = '';
+    $('vPass').value = '';
+    onVerifyInput();
+  }
   async function doVerify(){
     if (!usable()) return;
     app.classList.remove('vrevealed');
@@ -948,23 +1052,17 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       && window.QR && window.PGP_WORDLIST && window.BIP39_WORDLIST
       && window.crypto && window.crypto.subtle);
   }
-  function waitEngines(timeoutMs){
-    return new Promise(function(resolve, reject){
-      var t0 = Date.now();
-      (function poll(){
-        if (enginesLoaded()) return resolve();
-        if (window.crypto && !window.crypto.subtle)
-          return reject(new Error('Web Crypto is unavailable. Open this file directly (file://) or serve it over https/localhost — plain http disables the crypto APIs this tool needs.'));
-        // The engine's curve library calls Object.hasOwn (ES2022) as it loads, so
-        // on an older browser it throws before defining window.DCR. Say so, rather
-        // than time out into the truncated-file message below.
-        if (typeof Object.hasOwn !== 'function')
-          return reject(new Error('This browser is too old for the embedded crypto engine. Use Chrome or Edge 93, Firefox 92, Safari 15.4, or anything newer.'));
-        if (Date.now() - t0 > timeoutMs)
-          return reject(new Error('The embedded crypto engines failed to load. The file may be truncated or corrupted — re-download index.html and try again.'));
-        setTimeout(poll, 50);
-      })();
-    });
+  // Every engine script above is synchronous inline JS, so readiness is decided
+  // immediately rather than polling for 10 seconds before reporting a broken load.
+  function checkEngines(){
+    if (enginesLoaded()) return Promise.resolve();
+    if (!window.crypto || !window.crypto.subtle)
+      return Promise.reject(new Error('Web Crypto is unavailable. Open this file directly (file://) or serve it over https/localhost — plain http disables the crypto APIs this tool needs.'));
+    // The engine's curve library calls Object.hasOwn (ES2022) as it loads, so
+    // on an older browser it throws before defining window.DCR.
+    if (typeof Object.hasOwn !== 'function')
+      return Promise.reject(new Error('This browser is too old for the embedded crypto engine. Use Chrome or Edge 93, Firefox 92, Safari 15.4, or anything newer.'));
+    return Promise.reject(new Error('The embedded crypto engines failed to load. The file may be truncated or corrupted — re-download index.html and try again.'));
   }
 
   // Known-answer self-test: the same canonical vectors the test suite uses.
@@ -1003,6 +1101,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   }
 
   function fatal(msg){
+    state.wallet = null;
+    clearWallet();
     app.classList.add('dead');
     $('fatalBar').textContent = '✕ ' + msg + ' No keys have been generated.';
     // Every control, not only Generate: New wallet, the format segments, copy, reveal
@@ -1017,7 +1117,7 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     if (app.classList.contains('dead')){
       b.classList.add('warn'); t.textContent = 'Self-test failed — do not use';
     } else if (navigator.onLine){
-      b.classList.add('warn'); t.textContent = 'Browser is online — for real funds, save this file and run it air-gapped';
+      b.classList.add('warn'); t.textContent = 'Browser is online — for real funds, save this page (HTML Only) and run it air-gapped';
     } else {
       b.classList.remove('warn');
       t.textContent = 'Offline · keys never leave this device' + (selfTestOk ? ' · self-test ✓' : '');
@@ -1025,15 +1125,38 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
   }
 
   function init(){
+    // Sanitize any DOM state serialized by a browser's "Save Page As -> Complete"
+    // before self-test runs, so an online-generated wallet can never linger on disk.
+    app.classList.remove('dead', 'gen', 'revealed', 'vrevealed', 'vopen');
+    $('fatalBar').textContent = '';
+    $('vToggle').setAttribute('aria-expanded', 'false');
+    $('pass').value = ''; $('vInput').value = ''; $('vPass').value = ''; $('vResult').innerHTML = '';
+    var ctl = document.querySelectorAll('button, input, textarea');
+    for (var c=0;c<ctl.length;c++) ctl[c].disabled = false;
+    clearWallet();
+    $('pass').disabled = true;
+
     // controls
     $('fmtGroup').addEventListener('click', function(e){
       var b = e.target.closest('button'); if (!b) return; onFormatClick(b.getAttribute('data-fmt'));
     });
-    $('pass').addEventListener('input', function(e){ state.passphrase = e.target.value; });
+    $('pass').addEventListener('input', function(e){
+      state.passphrase = e.target.value;
+      syncPassphraseNote(state.format);
+    });
+    $('pass').addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); generate(); }
+    });
     $('genBtn').addEventListener('click', generate);
     $('newBtn').addEventListener('click', generate);
-    $('printBtn').addEventListener('click', function(){ window.print(); });
-    $('revealBtn').addEventListener('click', function(){ setRevealed(!app.classList.contains('revealed')); });
+    $('printBtn').addEventListener('click', function(){
+      if (!usable() || !state.wallet) return;
+      window.print();
+    });
+    $('revealBtn').addEventListener('click', function(){
+      if (!usable() || !state.wallet) return;
+      setRevealed(!app.classList.contains('revealed'));
+    });
     var copyBtns = document.querySelectorAll('[data-copy]');
     for (var i=0;i<copyBtns.length;i++) copyBtns[i].addEventListener('click', onCopy);
 
@@ -1047,9 +1170,17 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
       if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleVerify(); }
     });
     $('vCheck').addEventListener('click', doVerify);
+    $('vClear').addEventListener('click', clearVerify);
     $('vInput').addEventListener('input', onVerifyInput);
+    $('vInput').addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); doVerify(); }
+    });
     $('vPass').addEventListener('input', onVerifyInput);
+    $('vPass').addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); doVerify(); }
+    });
     $('verifyLink').addEventListener('click', function(){
+      if (!usable()) return;
       if (!app.classList.contains('vopen')) toggleVerify();
       $('vInput').focus();
       document.querySelector('.verify').scrollIntoView({ behavior:'smooth', block:'center' });
@@ -1060,8 +1191,8 @@ input.text:disabled{opacity:.4;cursor:not-allowed;}
     window.addEventListener('offline', updateBadge);
     updateBadge();
 
-    // boot: wait for engines, prove them against known vectors, then generate
-    waitEngines(10000).then(selfTest).then(function(){
+    // boot: check engines, prove them against known vectors, then generate
+    checkEngines().then(selfTest).then(function(){
       selfTestOk = true;
       updateBadge();
       setFormat('native33'); // triggers first generate()

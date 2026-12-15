@@ -94,7 +94,7 @@
     const bb = [];
     for (let i = 0; i < digits.length;) {
       const n = Math.min(digits.length - i, 3);
-      appendBits(parseInt(digits.substr(i, n), 10), n * 3 + 1, bb);
+      appendBits(parseInt(digits.slice(i, i + n), 10), n * 3 + 1, bb);
       i += n;
     }
     return new QrSegment(Mode.NUMERIC, digits.length, bb);
@@ -430,13 +430,20 @@
     const sz = qr.size;
     const dim = sz + border * 2;
     let path = '';
-    for (let y = 0; y < sz; y++)
-      for (let x = 0; x < sz; x++)
-        if (qr.modules[y][x]) path += `M${x + border},${y + border}h1v1h-1z`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block">`
+    for (let y = 0; y < sz; y++) {
+      const row = qr.modules[y];
+      for (let x = 0; x < sz; x++) {
+        if (!row[x]) continue;
+        let run = 1;
+        while (x + run < sz && row[x + run]) run++;
+        path += `M${x + border},${y + border}h${run}v1h-${run}z`;
+        x += run - 1;
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block">`
       + (light === 'none' ? '' : `<rect width="${dim}" height="${dim}" fill="${light}"/>`)
       + `<path d="${path}" fill="${dark}"/></svg>`;
   }
 
-  window.QR = { encode, encodeToSvg };
+  window.QR = Object.freeze({ encode, encodeToSvg });
 })();

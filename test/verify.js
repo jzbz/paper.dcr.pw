@@ -202,14 +202,36 @@ function serialize(node, priv){
   check('sloppy spelling derives the canonical wallet', (await DCR.walletFromMnemonic(sloppy, 'TREZOR', 0)).address, trezorAddr);
   const rb = await DCR.restoreFromInput(sloppy, 'TREZOR');
   check('restoreFromInput BIP39 + passphrase', rb.label + ' ' + rb.address, 'BIP39 · 12 words + passphrase ' + trezorAddr);
+  check('restoreFromInput BIP39 records passphrase', rb.passphrase + ' / ' + rb.passphraseUsed, 'TREZOR / true');
+  check('restoreFromInput BIP39 bad checksum',
+    await rejection(() => DCR.restoreFromInput('abandon '.repeat(11) + 'abandon')),
+    'BIP39 checksum failed — double-check the 12 words and their order.');
+  const rNativePass = await DCR.restoreFromInput(mn, 'ignored-pass');
+  const r15Pass = await DCR.restoreFromInput('peace option follow minute useful proud orphan zero truck response satisfy shell need chef silly', 'ignored-pass');
+  const rHexPass = await DCR.restoreFromInput(hex(seed32), 'ignored-pass');
+  check('restoreFromInput flags ignored passphrase on non-BIP39 formats',
+    [rNativePass.passphraseIgnored, r15Pass.passphraseIgnored, rHexPass.passphraseIgnored].join(','),
+    'true,true,true');
 
   console.log('\n== engine helpers refuse malformed arguments instead of coercing them ==');
   check('hexToBytes non-hex', (await rejection(() => DCR.hexToBytes('gg'))).slice(0, 10), 'hexToBytes');
   check('hexToBytes odd length', (await rejection(() => DCR.hexToBytes('abc'))).slice(0, 10), 'hexToBytes');
   check('derivePath index 2^32', '' + ((await rejection(() => DCR.derivePath(seed32, [2 ** 32]))) !== 'resolved'), 'true');
+  const dNode = await DCR.derivePath(seed32, [44 + hk, 42 + hk, 0 + hk, 0, 0]);
+  check('derivePath pub matches pubFromPriv(key)', hex(dNode.pub), hex(DCR.pubFromPriv(dNode.key)));
   check('generateWallet(128.9)', (await rejection(() => DCR.generateWallet(128.9))).slice(0, 14), 'generateWallet');
+  check('walletFromMnemonic fractional index', (await rejection(() => DCR.walletFromMnemonic(trezorMn, '', 1.5))).slice(0, 18), 'walletFromMnemonic');
+  check('walletFromMnemonic hardened index', (await rejection(() => DCR.walletFromMnemonic(trezorMn, '', hk))).slice(0, 18), 'walletFromMnemonic');
+  check('walletFromSeedBytes fractional index', (await rejection(() => DCR.walletFromSeedBytes(seed32, 1.5))).slice(0, 19), 'walletFromSeedBytes');
+  check('walletFromSeedBytes hardened index', (await rejection(() => DCR.walletFromSeedBytes(seed32, hk))).slice(0, 19), 'walletFromSeedBytes');
+  check('encodeSeedMnemonic string seed', '' + ((await rejection(() => DCR.encodeSeedMnemonic('000102'))) !== 'resolved'), 'true');
+  check('decodeSeedMnemonic non-array', '' + ((await rejection(() => DCR.decodeSeedMnemonic('aardvark'))) !== 'resolved'), 'true');
+  check('encode15Word string entropy', '' + ((await rejection(() => DCR.encode15Word('123456789012345678', 0))) !== 'resolved'), 'true');
+  check('encode15Word negative timestamp', '' + ((await rejection(() => DCR.encode15Word(new Uint8Array(18), -1))) !== 'resolved'), 'true');
+  check('decode15Word non-array', '' + ((await rejection(() => DCR.decode15Word('peace'))) !== 'resolved'), 'true');
+  check('restoreFromInput non-string passphrase', '' + ((await rejection(() => DCR.restoreFromInput(trezorMn, null))) !== 'resolved'), 'true');
 
-  console.log('\n== QR generator known answer (also pinned by the page\'s self-test) ==');
+  console.log('\n== QR generator known answer & horizontal-run SVG equivalence ==');
   // Module matrix for the reference address, rows of 0/1 joined by newlines.
   // Checked against libqrencode (same data and ECC codewords; it picks another
   // mask) and decoded back to the address by zbar.
@@ -217,20 +239,37 @@ function serialize(node, priv){
   const rows = qr.modules.map((r) => r.map((b) => (b ? '1' : '0')).join('')).join('\n');
   check('QR matrix sha256', nodecrypto.createHash('sha256').update(rows).digest('hex'),
     'e6a2add1c67300f36797268d52481635cf6638777d387ee90afdea74c31e5179');
+  const svg = QR.encodeToSvg(wantAddr, { ecl: 'MEDIUM', border: 2, dark: '#06140f' });
+  const pathMatch = svg.match(/<path d="([^"]+)"/);
+  const painted = Array.from({ length: qr.size }, () => new Array(qr.size).fill(false));
+  let overlaps = 0, subpaths = 0, darkCount = 0;
+  for (const r of qr.modules) for (const b of r) if (b) darkCount++;
+  const re = /M(\d+),(\d+)h(\d+)v1h-(\d+)z/g;
+  let m;
+  while ((m = re.exec(pathMatch ? pathMatch[1] : '')) !== null) {
+    subpaths++;
+    const x0 = Number(m[1]) - 2, y0 = Number(m[2]) - 2, w = Number(m[3]);
+    if (w !== Number(m[4])) overlaps++;
+    for (let dx = 0; dx < w; dx++) {
+      if (painted[y0][x0 + dx]) overlaps++;
+      painted[y0][x0 + dx] = true;
+    }
+  }
+  const svgRows = painted.map((r) => r.map((b) => (b ? '1' : '0')).join('')).join('\n');
+  check('QR SVG run-merged path paints exact matrix without overlap', (overlaps === 0 && svgRows === rows) + '', 'true');
+  check('QR SVG horizontal run merging reduces subpaths', (subpaths > 0 && subpaths < darkCount) + '', 'true');
 
-  // ---------- the app's BIP39 list IS the list derivation uses ----------
-  // src/bip39-wordlist.js is the sole source of words for the printed 15-word
-  // Bison phrase, while BIP39 seeds are derived by dcr-ts through @scure's own
-  // copy. Nothing in the code ties the two together, so a single edited or
-  // reordered entry would print a phrase that does not restore the wallet
-  // beside it — silently, since every other check would still pass.
-  //
-  // The first 11 bits of the entropy select the first word, so walking i over
-  // 0..2047 and reading word 0 back names every entry in @scure's list exactly
-  // once, and compares it against the shipped one.
-  console.log('\n== the shipped BIP39 wordlist matches the one dcr-ts derives with ==');
+  // ---------- runtime immutability & canonical wordlist checks ----------
+  console.log('\n== frozen globals & canonical BIP39 / PGP wordlists ==');
   const shippedList = global.window.BIP39_WORDLIST;
-  check('shipped list is 2048 words', '' + shippedList.length, '2048');
+  check('globals frozen (DCR, QR, BIP39_WORDLIST, PGP_WORDLIST)',
+    [Object.isFrozen(DCR), Object.isFrozen(QR), Object.isFrozen(shippedList), Object.isFrozen(PGP)].join(','),
+    'true,true,true,true');
+  check('shipped BIP39 list is 2048 words', '' + shippedList.length, '2048');
+  check('shipped BIP39 list matches canonical english.txt sha256',
+    nodecrypto.createHash('sha256').update(shippedList.join('\n') + '\n').digest('hex'),
+    '2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda');
+  check('PGP list is 512 distinct words', PGP.length + ' / ' + new Set(PGP.map((w) => w.toLowerCase())).size, '512 / 512');
   let mismatches = [];
   for (let i = 0; i < 2048; i++) {
     const e = new Uint8Array(16);

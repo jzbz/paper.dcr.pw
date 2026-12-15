@@ -1,9 +1,10 @@
 'use strict';
-// Loads what index.html loads, in the page's order: the dcr-ts engine bundle,
-// the BIP39 list, the PGP list, the QR generator, and the app's seed-extension
-// script taken verbatim from src/template.html. The suites therefore call the
-// shipped encoders, decoders and restoreFromInput, not copies of them; their own
-// independent implementations stay on as the oracles those are checked against.
+// Loads what index.html loads, in the page's order: the dcr-ts engine bundle
+// (including window.BIP39_WORDLIST), the PGP list, the QR generator, and the
+// app's seed-extension script taken verbatim from src/template.html. The suites
+// therefore call the shipped encoders, decoders and restoreFromInput, not copies
+// of them; their own independent implementations stay on as the oracles those
+// are checked against.
 const fs = require('fs');
 const path = require('path');
 const src = (p) => path.join(__dirname, '..', 'src', p);
@@ -12,8 +13,7 @@ global.window = global.window || {};
 const run = (code) => (0, eval)(code); // indirect eval: global scope, as a <script> runs
 
 run(fs.readFileSync(src('engine.bundle.js'), 'utf8'));
-run(fs.readFileSync(src('bip39-wordlist.js'), 'utf8'));
-run('window.PGP_WORDLIST = ' + fs.readFileSync(src('pgp-words.json'), 'utf8').trim() + ';');
+run('window.PGP_WORDLIST = Object.freeze(' + fs.readFileSync(src('pgp-words.json'), 'utf8').trim() + ');');
 run(fs.readFileSync(src('qrcode.js'), 'utf8'));
 
 const template = fs.readFileSync(src('template.html'), 'utf8');

@@ -30,6 +30,7 @@ import {
   entropyToMnemonic as dcrEntropyToMnemonic,
   mnemonicToSeed as dcrMnemonicToSeed,
   validateMnemonic as dcrValidateMnemonic,
+  englishWordlist,
 } from "dcr-ts";
 import { ripemd160 } from "@noble/hashes/legacy.js";
 
@@ -47,7 +48,7 @@ function hexToBytes(h) {
   if (typeof h !== "string" || h.length % 2 || !/^[0-9a-fA-F]*$/.test(h))
     throw new Error("hexToBytes: expected an even-length hex string");
   const a = new Uint8Array(h.length / 2);
-  for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
+  for (let i = 0; i < a.length; i++) a[i] = parseInt(h.slice(i * 2, i * 2 + 2), 16);
   return a;
 }
 function bytesToHex(b) {
@@ -63,25 +64,21 @@ const base58checkDcr = (payload) => checkEncode(payload);
 // ---------- keys ----------
 const pubFromPriv = (priv32) => publicKeyFromPrivate(priv32); // 33-byte compressed
 
-// ---------- BIP32 (returns the old {key, chain} node shape) ----------
+// ---------- BIP32 (returns {key, pub, chain}; ExtendedKey already derived pub) ----------
 // Indices go to dcr-ts as given: it refuses a non-integer or anything outside
 // 0..2^32-1, where `i >>> 0` used to wrap 2^32 to child 0.
 async function derivePath(seed, indices) {
   let k = ExtendedKey.fromSeed(seed, mainnet);
   for (const i of indices) k = k.derive(i);
-  return { key: k.privateKeyBytes(), chain: k.chainCode.slice() };
+  return { key: k.privateKeyBytes(), pub: k.publicKey(), chain: k.chainCode };
 }
 
-// ---------- BIP39 (dcr-ts bundles the English wordlist via @scure/bip39) ----------
+// ---------- BIP39 (dcr-ts bundles the frozen English wordlist via @scure/bip39) ----------
 //
-// There is deliberately no setWordlist/hasWordlist here. They used to exist as
-// no-ops for compatibility with the hand-rolled engine this replaced — one
-// stored an array nothing read, the other returned a constant `true` — which
-// made a readiness gate that could not fail and an injection point that could
-// not inject. @scure/bip39 carries the canonical English list and derivation
-// consults that one, so the list the app ships (src/bip39-wordlist.js) is only
-// used for the printed 15-word Bison phrase. test/verify.js pins the two
-// together word for word; nothing else can.
+// englishWordlist is exposed directly as window.BIP39_WORDLIST so the app's
+// 15-word Bison/Cake codec and BIP39 seed derivation read the exact same frozen
+// 2048-word array — eliminating a separate 13.6 KB wordlist copy and making
+// divergence between the two structurally impossible.
 async function entropyToMnemonic(entropy) {
   return dcrEntropyToMnemonic(entropy);
 }
@@ -107,13 +104,18 @@ function randomBytes(n) {
   crypto.getRandomValues(b);
   return b;
 }
+function assertAddressIndex(index, who) {
+  if (!Number.isInteger(index) || index < 0 || index >= 0x80000000)
+    throw new Error(who + ": index must be an integer in 0..2147483647");
+}
 async function walletFromMnemonic(mnemonic, passphrase = "", index = 0) {
+  assertAddressIndex(index, "walletFromMnemonic");
   mnemonic = canonicalMnemonic(mnemonic);
   const seed = await mnemonicToSeed(mnemonic, passphrase);
   const H = 0x80000000;
   const node = await derivePath(seed, [44 + H, 42 + H, 0 + H, 0, index]);
   const priv = node.key;
-  const pub = pubFromPriv(priv);
+  const pub = node.pub;
   return {
     mnemonic,
     privHex: bytesToHex(priv),
@@ -146,3 +148,4 @@ const DCR = {
 const g =
   typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this;
 g.DCR = DCR;
+g.BIP39_WORDLIST = englishWordlist;
