@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Social preview card for paper.dcr.pw. Source for og.png.
+       Regenerate the PNG with:  rsvg-convert -w 1200 -h 630 og.svg -o og.png -->
+  <defs>
+    <linearGradient id="bgBase" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#071e19"/>
+      <stop offset="55%" stop-color="#05130f"/>
+      <stop offset="100%" stop-color="#030a08"/>
+    </linearGradient>
+    <radialGradient id="glowEmerald" cx="14%" cy="16%" r="56%">
+      <stop offset="0%" stop-color="#2ed8a7" stop-opacity="0.24"/>
+      <stop offset="52%" stop-color="#2ed8a7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#040d0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="77%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#36c5e0" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#36c5e0" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#040d0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="82%" cy="82%" r="46%">
+      <stop offset="0%" stop-color="#ff9e8a" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#ff9e8a" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#040d0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dcrLogo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ED6A1"/>
+      <stop offset="100%" stop-color="#36C5E0"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ED6A1"/>
+      <stop offset="55%" stop-color="#36C5E0"/>
+      <stop offset="100%" stop-color="#2ED6A1" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ED8A7"/>
+      <stop offset="55%" stop-color="#48E5C2"/>
+      <stop offset="100%" stop-color="#36C5E0"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112b26" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#081714" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="0.8" y2="0.8">
+      <stop offset="0%" stop-color="#82f0cd" stop-opacity="0.10"/>
+      <stop offset="45%" stop-color="#82f0cd" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="logoGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#2ed8a7" flood-opacity="0.32"/>
+    </filter>
+    <filter id="secretBlur" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+    <clipPath id="privQrClip">
+      <rect width="74" height="74" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Aurora obsidian-emerald background -->
+  <rect width="1200" height="630" fill="url(#bgBase)"/>
+  <rect width="1200" height="630" fill="url(#glowEmerald)"/>
+  <rect width="1200" height="630" fill="url(#glowCyan)"/>
+  <rect width="1200" height="630" fill="url(#glowCoral)"/>
+
+  <!-- Top accent line & outer glass frame -->
+  <rect x="0" y="0" width="1200" height="4" fill="url(#topBar)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="24" fill="none" stroke="#7debcd" stroke-opacity="0.14" stroke-width="1.2"/>
+
+  <!-- Subtle dot grid behind card -->
+  <g fill="#7debcd" fill-opacity="0.09">
+    <circle cx="636" cy="76" r="1"/><circle cx="664" cy="76" r="1"/><circle cx="692" cy="76" r="1"/><circle cx="720" cy="76" r="1"/><circle cx="748" cy="76" r="1"/><circle cx="776" cy="76" r="1"/><circle cx="804" cy="76" r="1"/><circle cx="832" cy="76" r="1"/><circle cx="860" cy="76" r="1"/><circle cx="888" cy="76" r="1"/><circle cx="916" cy="76" r="1"/><circle cx="944" cy="76" r="1"/><circle cx="972" cy="76" r="1"/><circle cx="1000" cy="76" r="1"/><circle cx="1028" cy="76" r="1"/><circle cx="1056" cy="76" r="1"/><circle cx="1084" cy="76" r="1"/><circle cx="1112" cy="76" r="1"/><circle cx="1140" cy="76" r="1"/>
+    <circle cx="636" cy="104" r="1"/><circle cx="664" cy="104" r="1"/><circle cx="692" cy="104" r="1"/><circle cx="720" cy="104" r="1"/><circle cx="748" cy="104" r="1"/><circle cx="776" cy="104" r="1"/><circle cx="804" cy="104" r="1"/><circle cx="832" cy="104" r="1"/><circle cx="860" cy="104" r="1"/><circle cx="888" cy="104" r="1"/><circle cx="916" cy="104" r="1"/><circle cx="944" cy="104" r="1"/><circle cx="972" cy="104" r="1"/><circle cx="1000" cy="104" r="1"/><circle cx="1028" cy="104" r="1"/><circle cx="1056" cy="104" r="1"/><circle cx="1084" cy="104" r="1"/><circle cx="1112" cy="104" r="1"/><circle cx="1140" cy="104" r="1"/>
+    <circle cx="636" cy="132" r="1"/><circle cx="664" cy="132" r="1"/><circle cx="692" cy="132" r="1"/><circle cx="720" cy="132" r="1"/><circle cx="748" cy="132" r="1"/><circle cx="776" cy="132" r="1"/><circle cx="804" cy="132" r="1"/><circle cx="832" cy="132" r="1"/><circle cx="860" cy="132" r="1"/><circle cx="888" cy="132" r="1"/><circle cx="916" cy="132" r="1"/><circle cx="944" cy="132" r="1"/><circle cx="972" cy="132" r="1"/><circle cx="1000" cy="132" r="1"/><circle cx="1028" cy="132" r="1"/><circle cx="1056" cy="132" r="1"/><circle cx="1084" cy="132" r="1"/><circle cx="1112" cy="132" r="1"/><circle cx="1140" cy="132" r="1"/>
+    <circle cx="636" cy="160" r="1"/><circle cx="664" cy="160" r="1"/><circle cx="692" cy="160" r="1"/><circle cx="720" cy="160" r="1"/><circle cx="748" cy="160" r="1"/><circle cx="776" cy="160" r="1"/><circle cx="804" cy="160" r="1"/><circle cx="832" cy="160" r="1"/><circle cx="860" cy="160" r="1"/><circle cx="888" cy="160" r="1"/><circle cx="916" cy="160" r="1"/><circle cx="944" cy="160" r="1"/><circle cx="972" cy="160" r="1"/><circle cx="1000" cy="160" r="1"/><circle cx="1028" cy="160" r="1"/><circle cx="1056" cy="160" r="1"/><circle cx="1084" cy="160" r="1"/><circle cx="1112" cy="160" r="1"/><circle cx="1140" cy="160" r="1"/>
+    <circle cx="636" cy="188" r="1"/><circle cx="664" cy="188" r="1"/><circle cx="692" cy="188" r="1"/><circle cx="720" cy="188" r="1"/><circle cx="748" cy="188" r="1"/><circle cx="776" cy="188" r="1"/><circle cx="804" cy="188" r="1"/><circle cx="832" cy="188" r="1"/><circle cx="860" cy="188" r="1"/><circle cx="888" cy="188" r="1"/><circle cx="916" cy="188" r="1"/><circle cx="944" cy="188" r="1"/><circle cx="972" cy="188" r="1"/><circle cx="1000" cy="188" r="1"/><circle cx="1028" cy="188" r="1"/><circle cx="1056" cy="188" r="1"/><circle cx="1084" cy="188" r="1"/><circle cx="1112" cy="188" r="1"/><circle cx="1140" cy="188" r="1"/>
+    <circle cx="636" cy="216" r="1"/><circle cx="664" cy="216" r="1"/><circle cx="692" cy="216" r="1"/><circle cx="720" cy="216" r="1"/><circle cx="748" cy="216" r="1"/><circle cx="776" cy="216" r="1"/><circle cx="804" cy="216" r="1"/><circle cx="832" cy="216" r="1"/><circle cx="860" cy="216" r="1"/><circle cx="888" cy="216" r="1"/><circle cx="916" cy="216" r="1"/><circle cx="944" cy="216" r="1"/><circle cx="972" cy="216" r="1"/><circle cx="1000" cy="216" r="1"/><circle cx="1028" cy="216" r="1"/><circle cx="1056" cy="216" r="1"/><circle cx="1084" cy="216" r="1"/><circle cx="1112" cy="216" r="1"/><circle cx="1140" cy="216" r="1"/>
+    <circle cx="636" cy="244" r="1"/><circle cx="664" cy="244" r="1"/><circle cx="692" cy="244" r="1"/><circle cx="720" cy="244" r="1"/><circle cx="748" cy="244" r="1"/><circle cx="776" cy="244" r="1"/><circle cx="804" cy="244" r="1"/><circle cx="832" cy="244" r="1"/><circle cx="860" cy="244" r="1"/><circle cx="888" cy="244" r="1"/><circle cx="916" cy="244" r="1"/><circle cx="944" cy="244" r="1"/><circle cx="972" cy="244" r="1"/><circle cx="1000" cy="244" r="1"/><circle cx="1028" cy="244" r="1"/><circle cx="1056" cy="244" r="1"/><circle cx="1084" cy="244" r="1"/><circle cx="1112" cy="244" r="1"/><circle cx="1140" cy="244" r="1"/>
+    <circle cx="636" cy="272" r="1"/><circle cx="664" cy="272" r="1"/><circle cx="692" cy="272" r="1"/><circle cx="720" cy="272" r="1"/><circle cx="748" cy="272" r="1"/><circle cx="776" cy="272" r="1"/><circle cx="804" cy="272" r="1"/><circle cx="832" cy="272" r="1"/><circle cx="860" cy="272" r="1"/><circle cx="888" cy="272" r="1"/><circle cx="916" cy="272" r="1"/><circle cx="944" cy="272" r="1"/><circle cx="972" cy="272" r="1"/><circle cx="1000" cy="272" r="1"/><circle cx="1028" cy="272" r="1"/><circle cx="1056" cy="272" r="1"/><circle cx="1084" cy="272" r="1"/><circle cx="1112" cy="272" r="1"/><circle cx="1140" cy="272" r="1"/>
+    <circle cx="636" cy="300" r="1"/><circle cx="664" cy="300" r="1"/><circle cx="692" cy="300" r="1"/><circle cx="720" cy="300" r="1"/><circle cx="748" cy="300" r="1"/><circle cx="776" cy="300" r="1"/><circle cx="804" cy="300" r="1"/><circle cx="832" cy="300" r="1"/><circle cx="860" cy="300" r="1"/><circle cx="888" cy="300" r="1"/><circle cx="916" cy="300" r="1"/><circle cx="944" cy="300" r="1"/><circle cx="972" cy="300" r="1"/><circle cx="1000" cy="300" r="1"/><circle cx="1028" cy="300" r="1"/><circle cx="1056" cy="300" r="1"/><circle cx="1084" cy="300" r="1"/><circle cx="1112" cy="300" r="1"/><circle cx="1140" cy="300" r="1"/>
+    <circle cx="636" cy="328" r="1"/><circle cx="664" cy="328" r="1"/><circle cx="692" cy="328" r="1"/><circle cx="720" cy="328" r="1"/><circle cx="748" cy="328" r="1"/><circle cx="776" cy="328" r="1"/><circle cx="804" cy="328" r="1"/><circle cx="832" cy="328" r="1"/><circle cx="860" cy="328" r="1"/><circle cx="888" cy="328" r="1"/><circle cx="916" cy="328" r="1"/><circle cx="944" cy="328" r="1"/><circle cx="972" cy="328" r="1"/><circle cx="1000" cy="328" r="1"/><circle cx="1028" cy="328" r="1"/><circle cx="1056" cy="328" r="1"/><circle cx="1084" cy="328" r="1"/><circle cx="1112" cy="328" r="1"/><circle cx="1140" cy="328" r="1"/>
+    <circle cx="636" cy="356" r="1"/><circle cx="664" cy="356" r="1"/><circle cx="692" cy="356" r="1"/><circle cx="720" cy="356" r="1"/><circle cx="748" cy="356" r="1"/><circle cx="776" cy="356" r="1"/><circle cx="804" cy="356" r="1"/><circle cx="832" cy="356" r="1"/><circle cx="860" cy="356" r="1"/><circle cx="888" cy="356" r="1"/><circle cx="916" cy="356" r="1"/><circle cx="944" cy="356" r="1"/><circle cx="972" cy="356" r="1"/><circle cx="1000" cy="356" r="1"/><circle cx="1028" cy="356" r="1"/><circle cx="1056" cy="356" r="1"/><circle cx="1084" cy="356" r="1"/><circle cx="1112" cy="356" r="1"/><circle cx="1140" cy="356" r="1"/>
+    <circle cx="636" cy="384" r="1"/><circle cx="664" cy="384" r="1"/><circle cx="692" cy="384" r="1"/><circle cx="720" cy="384" r="1"/><circle cx="748" cy="384" r="1"/><circle cx="776" cy="384" r="1"/><circle cx="804" cy="384" r="1"/><circle cx="832" cy="384" r="1"/><circle cx="860" cy="384" r="1"/><circle cx="888" cy="384" r="1"/><circle cx="916" cy="384" r="1"/><circle cx="944" cy="384" r="1"/><circle cx="972" cy="384" r="1"/><circle cx="1000" cy="384" r="1"/><circle cx="1028" cy="384" r="1"/><circle cx="1056" cy="384" r="1"/><circle cx="1084" cy="384" r="1"/><circle cx="1112" cy="384" r="1"/><circle cx="1140" cy="384" r="1"/>
+    <circle cx="636" cy="412" r="1"/><circle cx="664" cy="412" r="1"/><circle cx="692" cy="412" r="1"/><circle cx="720" cy="412" r="1"/><circle cx="748" cy="412" r="1"/><circle cx="776" cy="412" r="1"/><circle cx="804" cy="412" r="1"/><circle cx="832" cy="412" r="1"/><circle cx="860" cy="412" r="1"/><circle cx="888" cy="412" r="1"/><circle cx="916" cy="412" r="1"/><circle cx="944" cy="412" r="1"/><circle cx="972" cy="412" r="1"/><circle cx="1000" cy="412" r="1"/><circle cx="1028" cy="412" r="1"/><circle cx="1056" cy="412" r="1"/><circle cx="1084" cy="412" r="1"/><circle cx="1112" cy="412" r="1"/><circle cx="1140" cy="412" r="1"/>
+    <circle cx="636" cy="440" r="1"/><circle cx="664" cy="440" r="1"/><circle cx="692" cy="440" r="1"/><circle cx="720" cy="440" r="1"/><circle cx="748" cy="440" r="1"/><circle cx="776" cy="440" r="1"/><circle cx="804" cy="440" r="1"/><circle cx="832" cy="440" r="1"/><circle cx="860" cy="440" r="1"/><circle cx="888" cy="440" r="1"/><circle cx="916" cy="440" r="1"/><circle cx="944" cy="440" r="1"/><circle cx="972" cy="440" r="1"/><circle cx="1000" cy="440" r="1"/><circle cx="1028" cy="440" r="1"/><circle cx="1056" cy="440" r="1"/><circle cx="1084" cy="440" r="1"/><circle cx="1112" cy="440" r="1"/><circle cx="1140" cy="440" r="1"/>
+    <circle cx="636" cy="468" r="1"/><circle cx="664" cy="468" r="1"/><circle cx="692" cy="468" r="1"/><circle cx="720" cy="468" r="1"/><circle cx="748" cy="468" r="1"/><circle cx="776" cy="468" r="1"/><circle cx="804" cy="468" r="1"/><circle cx="832" cy="468" r="1"/><circle cx="860" cy="468" r="1"/><circle cx="888" cy="468" r="1"/><circle cx="916" cy="468" r="1"/><circle cx="944" cy="468" r="1"/><circle cx="972" cy="468" r="1"/><circle cx="1000" cy="468" r="1"/><circle cx="1028" cy="468" r="1"/><circle cx="1056" cy="468" r="1"/><circle cx="1084" cy="468" r="1"/><circle cx="1112" cy="468" r="1"/><circle cx="1140" cy="468" r="1"/>
+    <circle cx="636" cy="496" r="1"/><circle cx="664" cy="496" r="1"/><circle cx="692" cy="496" r="1"/><circle cx="720" cy="496" r="1"/><circle cx="748" cy="496" r="1"/><circle cx="776" cy="496" r="1"/><circle cx="804" cy="496" r="1"/><circle cx="832" cy="496" r="1"/><circle cx="860" cy="496" r="1"/><circle cx="888" cy="496" r="1"/><circle cx="916" cy="496" r="1"/><circle cx="944" cy="496" r="1"/><circle cx="972" cy="496" r="1"/><circle cx="1000" cy="496" r="1"/><circle cx="1028" cy="496" r="1"/><circle cx="1056" cy="496" r="1"/><circle cx="1084" cy="496" r="1"/><circle cx="1112" cy="496" r="1"/><circle cx="1140" cy="496" r="1"/>
+    <circle cx="636" cy="524" r="1"/><circle cx="664" cy="524" r="1"/><circle cx="692" cy="524" r="1"/><circle cx="720" cy="524" r="1"/><circle cx="748" cy="524" r="1"/><circle cx="776" cy="524" r="1"/><circle cx="804" cy="524" r="1"/><circle cx="832" cy="524" r="1"/><circle cx="860" cy="524" r="1"/><circle cx="888" cy="524" r="1"/><circle cx="916" cy="524" r="1"/><circle cx="944" cy="524" r="1"/><circle cx="972" cy="524" r="1"/><circle cx="1000" cy="524" r="1"/><circle cx="1028" cy="524" r="1"/><circle cx="1056" cy="524" r="1"/><circle cx="1084" cy="524" r="1"/><circle cx="1112" cy="524" r="1"/><circle cx="1140" cy="524" r="1"/>
+    <circle cx="636" cy="552" r="1"/><circle cx="664" cy="552" r="1"/><circle cx="692" cy="552" r="1"/><circle cx="720" cy="552" r="1"/><circle cx="748" cy="552" r="1"/><circle cx="776" cy="552" r="1"/><circle cx="804" cy="552" r="1"/><circle cx="832" cy="552" r="1"/><circle cx="860" cy="552" r="1"/><circle cx="888" cy="552" r="1"/><circle cx="916" cy="552" r="1"/><circle cx="944" cy="552" r="1"/><circle cx="972" cy="552" r="1"/><circle cx="1000" cy="552" r="1"/><circle cx="1028" cy="552" r="1"/><circle cx="1056" cy="552" r="1"/><circle cx="1084" cy="552" r="1"/><circle cx="1112" cy="552" r="1"/><circle cx="1140" cy="552" r="1"/>
+  </g>
+
+  <!-- Top-left Brand Lockup -->
+  <g transform="translate(68, 70)">
+    <g filter="url(#logoGlow)">
+      <rect width="62" height="62" rx="15" fill="url(#dcrLogo)"/>
+      <g transform="scale(0.96875)">
+        <path d="M43.21 40.24 51 48h-7.65L30.5 35.2h8a6.4 6.4 0 1 0 0-12.8h-2.6L29.43 16h8.72A12.82 12.82 0 0 1 51 28.8c0 5.2-2.3 9.26-7.79 11.44" fill="#fff"/>
+        <path d="M20.79 23.76 13 16h7.66l12.85 12.8h-7.95a6.4 6.4 0 1 0 0 12.8h2.59l6.42 6.4h-8.72A12.82 12.82 0 0 1 13 35.2c0-5.2 2.3-9.26 7.79-11.44" fill="#fff"/>
+      </g>
+    </g>
+    <text x="80" y="28" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#eafdf6" letter-spacing="-0.3">paper.dcr.pw</text>
+    <text x="81" y="51" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#2ed8a7" letter-spacing="2.1">OFFLINE COLD-STORAGE GENERATOR</text>
+  </g>
+
+  <!-- Left Hero Headline -->
+  <text x="68" y="246" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="64" font-weight="700" fill="#eafdf6" letter-spacing="-1.4">Decred Paper</text>
+  <text x="68" y="322" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="64" font-weight="700" fill="url(#heroGrad)" letter-spacing="-1.4">Wallet Generator</text>
+
+  <!-- Subtitle copy -->
+  <text x="68" y="382" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="20.5" font-weight="400" fill="#b7d8ce">Single self-contained HTML file — zero network,</text>
+  <text x="68" y="413" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="20.5" font-weight="400" fill="#b7d8ce">zero dependencies, byte-exact with <tspan font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="19" fill="#dff7ee">dcrd</tspan>.</text>
+
+  <!-- Verified offline pill -->
+  <g transform="translate(68, 446)">
+    <rect width="328" height="36" rx="18" fill="#2ed8a7" fill-opacity="0.10" stroke="#2ed8a7" stroke-opacity="0.32" stroke-width="1"/>
+    <circle cx="20" cy="18" r="4.5" fill="#2ed8a7"/>
+    <text x="35" y="22.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#2ed8a7">Offline · keys never leave device ✓</text>
+  </g>
+
+  <!-- Bottom Feature Pills -->
+    <g transform="translate(68, 516)">
+      <rect width="142" height="36" rx="10" fill="#071915" fill-opacity="0.74" stroke="#7debcd" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="16" cy="18" r="4" fill="#2ed8a7"/>
+      <text x="80.0" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#d9f2ea">24-Word BIP39</text>
+    </g>
+    <g transform="translate(220, 516)">
+      <rect width="150" height="36" rx="10" fill="#071915" fill-opacity="0.74" stroke="#7debcd" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="16" cy="18" r="4" fill="#36c5e0"/>
+      <text x="84.0" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#d9f2ea">33-Word Native</text>
+    </g>
+    <g transform="translate(380, 516)">
+      <rect width="126" height="36" rx="10" fill="#071915" fill-opacity="0.74" stroke="#7debcd" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="16" cy="18" r="4" fill="#58e6c2"/>
+      <text x="72.0" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#d9f2ea">32-Byte Hex</text>
+    </g>
+    <g transform="translate(516, 516)">
+      <rect width="118" height="36" rx="10" fill="#071915" fill-opacity="0.74" stroke="#7debcd" stroke-opacity="0.18" stroke-width="1"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9e8a"/>
+      <text x="68.0" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="500" fill="#d9f2ea">Fold &amp; Cut</text>
+    </g>
+
+  <!-- Right Column: Miniature Glass Paper-Wallet Card -->
+  <g transform="translate(694, 82)" filter="url(#cardShadow)">
+    <rect width="442" height="436" rx="22" fill="url(#cardBg)" stroke="#7debcd" stroke-opacity="0.24" stroke-width="1.3"/>
+    <rect width="442" height="436" rx="22" fill="url(#cardSheen)"/>
+
+    <!-- Public Address Section -->
+    <circle cx="32" cy="36" r="4.5" fill="#2ed8a7"/>
+    <text x="45" y="40" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2ed8a7" letter-spacing="1.5">PUBLIC ADDRESS · DEPOSIT</text>
+
+    <text x="26" y="74" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="15.5" font-weight="500" fill="#eafdf6">DsUobw8mjYbXT9Brrwk</text>
+    <text x="26" y="96" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="15.5" font-weight="500" fill="#eafdf6">Nt5NaUveJyqiBDtc</text>
+
+    <g transform="translate(26, 114)">
+      <rect width="148" height="28" rx="8" fill="#040d0a" fill-opacity="0.46" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+      <text x="74" y="18.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12" fill="#9fc4b9">m/44&apos;/42&apos;/0&apos;/0/0</text>
+    </g>
+    <g transform="translate(184, 114)">
+      <rect width="98" height="28" rx="8" fill="#2ed8a7" fill-opacity="0.10" stroke="#2ed8a7" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="49" y="18.5" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" fill="#2ed8a7">secp256k1</text>
+    </g>
+
+    <!-- Canonical reference-address QR tile -->
+    <g transform="translate(320, 26)">
+      <rect width="96" height="96" rx="12" fill="#eafdf6"/>
+      <path transform="scale(2.909091)" shape-rendering="crispEdges" d="M2,2h7v1h-7zM10,2h1v1h-1zM12,2h1v1h-1zM14,2h4v1h-4zM20,2h2v1h-2zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h6v1h-6zM19,3h1v1h-1zM21,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h2v1h-2zM13,4h1v1h-1zM15,4h2v1h-2zM20,4h3v1h-3zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h1v1h-1zM13,5h2v1h-2zM16,5h4v1h-4zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h6v1h-6zM17,6h1v1h-1zM19,6h4v1h-4zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM14,7h3v1h-3zM19,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM13,9h2v1h-2zM16,9h2v1h-2zM21,9h1v1h-1zM2,10h1v1h-1zM5,10h9v1h-9zM15,10h4v1h-4zM21,10h3v1h-3zM26,10h1v1h-1zM28,10h3v1h-3zM3,11h1v1h-1zM5,11h2v1h-2zM10,11h1v1h-1zM16,11h2v1h-2zM21,11h1v1h-1zM23,11h5v1h-5zM2,12h1v1h-1zM4,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM16,12h2v1h-2zM19,12h1v1h-1zM22,12h1v1h-1zM25,12h3v1h-3zM2,13h1v1h-1zM4,13h3v1h-3zM9,13h1v1h-1zM13,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM21,13h2v1h-2zM24,13h2v1h-2zM27,13h1v1h-1zM29,13h2v1h-2zM2,14h2v1h-2zM7,14h2v1h-2zM11,14h3v1h-3zM15,14h3v1h-3zM22,14h3v1h-3zM26,14h2v1h-2zM30,14h1v1h-1zM3,15h3v1h-3zM10,15h3v1h-3zM17,15h2v1h-2zM21,15h1v1h-1zM23,15h7v1h-7zM3,16h2v1h-2zM8,16h4v1h-4zM16,16h4v1h-4zM21,16h3v1h-3zM27,16h2v1h-2zM30,16h1v1h-1zM2,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h3v1h-3zM15,17h2v1h-2zM20,17h5v1h-5zM26,17h4v1h-4zM7,18h6v1h-6zM17,18h1v1h-1zM21,18h2v1h-2zM25,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM10,19h1v1h-1zM12,19h2v1h-2zM19,19h4v1h-4zM24,19h1v1h-1zM26,19h2v1h-2zM29,19h1v1h-1zM2,20h3v1h-3zM7,20h3v1h-3zM13,20h7v1h-7zM21,20h1v1h-1zM23,20h2v1h-2zM26,20h1v1h-1zM30,20h1v1h-1zM2,21h2v1h-2zM5,21h3v1h-3zM11,21h5v1h-5zM17,21h1v1h-1zM24,21h1v1h-1zM27,21h2v1h-2zM2,22h5v1h-5zM8,22h5v1h-5zM15,22h1v1h-1zM17,22h2v1h-2zM21,22h6v1h-6zM28,22h1v1h-1zM30,22h1v1h-1zM10,23h3v1h-3zM14,23h2v1h-2zM19,23h4v1h-4zM26,23h1v1h-1zM30,23h1v1h-1zM2,24h7v1h-7zM10,24h2v1h-2zM14,24h2v1h-2zM17,24h2v1h-2zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h2v1h-2zM18,25h5v1h-5zM26,25h2v1h-2zM29,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h2v1h-2zM15,26h1v1h-1zM18,26h1v1h-1zM21,26h7v1h-7zM29,26h2v1h-2zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h3v1h-3zM14,27h1v1h-1zM16,27h4v1h-4zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM11,28h1v1h-1zM15,28h1v1h-1zM17,28h1v1h-1zM20,28h2v1h-2zM25,28h2v1h-2zM29,28h2v1h-2zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h2v1h-2zM14,29h3v1h-3zM18,29h1v1h-1zM21,29h1v1h-1zM24,29h1v1h-1zM27,29h2v1h-2zM30,29h1v1h-1zM2,30h7v1h-7zM10,30h3v1h-3zM14,30h1v1h-1zM17,30h2v1h-2zM21,30h5v1h-5z" fill="#06140f"/>
+      <text x="48" y="113" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="9.5" fill="#8cb3a7" letter-spacing="1.4">RECEIVE</text>
+    </g>
+
+    <!-- Fold & Cut dashed line -->
+    <g transform="translate(26, 172)">
+      <text x="0" y="5" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#7c9e93">✂</text>
+      <line x1="22" y1="0" x2="112" y2="0" stroke="#7debcd" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5,5"/>
+      <text x="195" y="4" text-anchor="middle" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="10" fill="#7c9e93" letter-spacing="1.8">FOLD &amp; KEEP PRIVATE</text>
+      <line x1="278" y1="0" x2="390" y2="0" stroke="#7debcd" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5,5"/>
+    </g>
+
+    <!-- Private Key & Seed Section -->
+    <circle cx="32" cy="208" r="4.5" fill="#ff9e8a"/>
+    <text x="45" y="212" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#ff9e8a" letter-spacing="1.5">PRIVATE KEY &amp; 24-WORD SEED</text>
+
+    <g filter="url(#secretBlur)">
+      <text x="26" y="242" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#ffe9e3">PmQemEJb6WZy33Lk2SccamHvXPo</text>
+      <text x="26" y="264" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#ffe9e3">vET3LxgFX7Q7pRiE6rg1e4GBPh</text>
+    </g>
+
+    <g transform="translate(342, 198)">
+      <g clip-path="url(#privQrClip)">
+        <rect width="74" height="74" rx="10" fill="#fdeee9" fill-opacity="0.88"/>
+        <g filter="url(#secretBlur)">
+          <path transform="scale(2.242424)" d="M2,2h7v1h-7zM10,2h1v1h-1zM12,2h1v1h-1zM14,2h4v1h-4zM20,2h2v1h-2zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h6v1h-6zM19,3h1v1h-1zM21,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h2v1h-2zM13,4h1v1h-1zM15,4h2v1h-2zM20,4h3v1h-3zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM11,5h1v1h-1zM13,5h2v1h-2zM16,5h4v1h-4zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h6v1h-6zM17,6h1v1h-1zM19,6h4v1h-4zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM14,7h3v1h-3zM19,7h2v1h-2zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM13,9h2v1h-2zM16,9h2v1h-2zM21,9h1v1h-1zM2,10h1v1h-1zM5,10h9v1h-9zM15,10h4v1h-4zM21,10h3v1h-3zM26,10h1v1h-1zM28,10h3v1h-3zM3,11h1v1h-1zM5,11h2v1h-2zM10,11h1v1h-1zM16,11h2v1h-2zM21,11h1v1h-1zM23,11h5v1h-5zM2,12h1v1h-1zM4,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM16,12h2v1h-2zM19,12h1v1h-1zM22,12h1v1h-1zM25,12h3v1h-3zM2,13h1v1h-1zM4,13h3v1h-3zM9,13h1v1h-1zM13,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM21,13h2v1h-2zM24,13h2v1h-2zM27,13h1v1h-1zM29,13h2v1h-2zM2,14h2v1h-2zM7,14h2v1h-2zM11,14h3v1h-3zM15,14h3v1h-3zM22,14h3v1h-3zM26,14h2v1h-2zM30,14h1v1h-1zM3,15h3v1h-3zM10,15h3v1h-3zM17,15h2v1h-2zM21,15h1v1h-1zM23,15h7v1h-7zM3,16h2v1h-2zM8,16h4v1h-4zM16,16h4v1h-4zM21,16h3v1h-3zM27,16h2v1h-2zM30,16h1v1h-1zM2,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h3v1h-3zM15,17h2v1h-2zM20,17h5v1h-5zM26,17h4v1h-4zM7,18h6v1h-6zM17,18h1v1h-1zM21,18h2v1h-2zM25,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM10,19h1v1h-1zM12,19h2v1h-2zM19,19h4v1h-4zM24,19h1v1h-1zM26,19h2v1h-2zM29,19h1v1h-1zM2,20h3v1h-3zM7,20h3v1h-3zM13,20h7v1h-7zM21,20h1v1h-1zM23,20h2v1h-2zM26,20h1v1h-1zM30,20h1v1h-1zM2,21h2v1h-2zM5,21h3v1h-3zM11,21h5v1h-5zM17,21h1v1h-1zM24,21h1v1h-1zM27,21h2v1h-2zM2,22h5v1h-5zM8,22h5v1h-5zM15,22h1v1h-1zM17,22h2v1h-2zM21,22h6v1h-6zM28,22h1v1h-1zM30,22h1v1h-1zM10,23h3v1h-3zM14,23h2v1h-2zM19,23h4v1h-4zM26,23h1v1h-1zM30,23h1v1h-1zM2,24h7v1h-7zM10,24h2v1h-2zM14,24h2v1h-2zM17,24h2v1h-2zM20,24h3v1h-3zM24,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h2v1h-2zM18,25h5v1h-5zM26,25h2v1h-2zM29,25h1v1h-1zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h2v1h-2zM15,26h1v1h-1zM18,26h1v1h-1zM21,26h7v1h-7zM29,26h2v1h-2zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h3v1h-3zM14,27h1v1h-1zM16,27h4v1h-4zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h2v1h-2zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM11,28h1v1h-1zM15,28h1v1h-1zM17,28h1v1h-1zM20,28h2v1h-2zM25,28h2v1h-2zM29,28h2v1h-2zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h2v1h-2zM14,29h3v1h-3zM18,29h1v1h-1zM21,29h1v1h-1zM24,29h1v1h-1zM27,29h2v1h-2zM30,29h1v1h-1zM2,30h7v1h-7zM10,30h3v1h-3zM14,30h1v1h-1zM17,30h2v1h-2zM21,30h5v1h-5z" fill="#3a1411"/>
+        </g>
+      </g>
+      <rect width="74" height="74" rx="10" fill="none" stroke="#ff9e8a" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+
+    <!-- Redacted Seed Word Grid -->
+      <g transform="translate(26,292)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">01</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">abandon</text>
+      </g>
+      <g transform="translate(160,292)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">02</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">ability</text>
+      </g>
+      <g transform="translate(294,292)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">03</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">able</text>
+      </g>
+      <g transform="translate(26,332)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">04</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">about</text>
+      </g>
+      <g transform="translate(160,332)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">05</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">above</text>
+      </g>
+      <g transform="translate(294,332)">
+        <rect width="122" height="32" rx="8" fill="#040d0a" fill-opacity="0.50" stroke="#ff9e8a" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="11" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11.5" font-weight="500" fill="#ff9e8a" fill-opacity="0.85">06</text>
+        <text x="34" y="20.5" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="13" fill="#ffe9e3" filter="url(#secretBlur)">absent</text>
+      </g>
+
+    <!-- Card footer -->
+    <text x="26" y="402" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#ff9e8a" fill-opacity="0.76">● Blurred until revealed · never transmitted</text>
+    <text x="416" y="402" text-anchor="end" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="11" fill="#7c9e93">blake256r14</text>
+  </g>
+
+  <!-- Bottom-right URL -->
+  <text x="1132" y="568" text-anchor="end" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="14" fill="#89b0a5">https://paper.dcr.pw</text>
+</svg>

@@ -32,12 +32,19 @@ const totalBytes = Buffer.byteLength(built);
 const fmtNum = (n) => n.toLocaleString('en-US');
 const engineBytes = fs.statSync(path.join(root, 'src', 'engine.bundle.js')).size;
 const wantKb = (totalBytes / 1024).toFixed(0) + ' KB';
+const ogBuf = fs.readFileSync(path.join(root, 'og.png'));
+const ogSigOk = ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+const ogW = ogSigOk ? ogBuf.readUInt32BE(16) : 0;
+const ogH = ogSigOk ? ogBuf.readUInt32BE(20) : 0;
+const ogSvg = fs.readFileSync(path.join(root, 'og.svg'), 'utf8');
 
 for (const [label, ok] of [
   ['README names ' + wantSpec, readme.includes('`' + wantSpec + '`')],
   ['README headline size is ' + wantKb, readme.includes('— ' + wantKb + ',')],
   ['README engine bundle size is ' + fmtNum(engineBytes), readme.includes('| engine bundle | ' + fmtNum(engineBytes) + ' |')],
   ['README total size is ' + fmtNum(totalBytes), readme.includes('| **total** | **' + fmtNum(totalBytes) + '** |')],
+  ['og.svg is a 1200x630 SVG source', ogSvg.includes('<svg ') && ogSvg.includes('viewBox="0 0 1200 630"')],
+  ['og.png is a valid 1200x630 PNG', ogSigOk && ogW === 1200 && ogH === 630],
 ]) {
   if (ok) console.log('  ✓', label);
   else { failed = true; console.log('  ✗', label); }
