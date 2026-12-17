@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@noble/hashes": "^2.4.0",
-    "dcr-ts": "^0.6.0",
+    "dcr-ts": "^0.6.1",
     "esbuild": "^0.28.1"
   }
 }

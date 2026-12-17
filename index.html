@@ -5677,15 +5677,19 @@ zoo`.split("\n"));
         `offset and length must be non-negative integers, got ${shown(off)}, ${shown(n)}`
       );
     }
-    if (off + n > src.length) {
+    const srcLen = typedArrayByteLength.call(src);
+    if (off + n > srcLen) {
       throw err(
         "out-of-range",
         "copyOf",
-        `reading ${n} bytes at ${off} overruns a ${src.length}-byte source`
+        `reading ${n} bytes at ${off} overruns a ${srcLen}-byte source`
       );
     }
+    return copyOfUnchecked(src, off, n);
+  }
+  function copyOfUnchecked(src, off, n) {
     const out = new Uint8Array(n);
-    out.set(src.subarray(off, off + n));
+    out.set(new Uint8Array(typedArrayBuffer.call(src), typedArrayByteOffset.call(src) + off, n));
     return out;
   }
   var typedArrayProto = Object.getPrototypeOf(Uint8Array.prototype);
@@ -5693,6 +5697,22 @@ zoo`.split("\n"));
     typedArrayProto,
     Symbol.toStringTag
   ).get;
+  var typedArrayBuffer = Object.getOwnPropertyDescriptor(
+    typedArrayProto,
+    "buffer"
+  ).get;
+  var typedArrayByteOffset = Object.getOwnPropertyDescriptor(
+    typedArrayProto,
+    "byteOffset"
+  ).get;
+  var typedArrayByteLength = Object.getOwnPropertyDescriptor(
+    typedArrayProto,
+    "byteLength"
+  ).get;
+  var hasOwn = Object.prototype.hasOwnProperty;
+  function hasShadowedTypedArrayProps(v) {
+    return hasOwn.call(v, "buffer") || hasOwn.call(v, "byteOffset") || hasOwn.call(v, "byteLength") || hasOwn.call(v, "length");
+  }
   var typedArrayAt = typedArrayProto.at;
   function isLiveTypedArray(v) {
     try {
@@ -5703,7 +5723,7 @@ zoo`.split("\n"));
     }
   }
   function isBytes3(v) {
-    return typedArrayTag.call(v) === "Uint8Array" && isLiveTypedArray(v);
+    return typedArrayTag.call(v) === "Uint8Array" && isLiveTypedArray(v) && !hasShadowedTypedArrayProps(v);
   }
   var TYPE_NAME = /^[A-Za-z](?:[ .-]?[A-Za-z0-9]){0,31}$/;
   function typeName(v) {
@@ -6229,7 +6249,7 @@ zoo`.split("\n"));
     }
     const rem = n - i;
     if (rem > 0) {
-      for (let j = 0; j < rem; j++) PAD[j] = data[i + j];
+      PAD.set(i === 0 ? data : data.subarray(i));
     }
     return finalize(H, PAD, rem, n);
   }
@@ -6290,16 +6310,14 @@ zoo`.split("\n"));
       }
       num = num * BASE + BigInt(val);
     }
-    const tail = [];
+    const maxTail = Math.ceil((str.length - zeros) * 733 / 1e3) + 1;
+    const scratch = new Uint8Array(zeros + maxTail);
+    let pos = scratch.length;
     while (num > 0n) {
-      tail.push(Number(num & 0xffn));
+      scratch[--pos] = Number(num & 0xffn);
       num >>= 8n;
     }
-    const out = new Uint8Array(zeros + tail.length);
-    for (let i = 0; i < tail.length; i++) {
-      out[zeros + i] = tail[tail.length - 1 - i];
-    }
-    return out;
+    return scratch.slice(pos - zeros);
   }
   function checkEncode(data) {
     const checksum = hash256(data).subarray(0, 4);
@@ -6507,14 +6525,17 @@ zoo`.split("\n"));
       );
     }
   }
-  function encode(network, field, payload, who) {
-    assertNetwork(network, who);
+  function encodeValidated(network, field, payload) {
     const prefix = network[field];
     const data = new Uint8Array(2 + payload.length);
     data[0] = prefix[0];
     data[1] = prefix[1];
     data.set(payload, 2);
     return checkEncode(data);
+  }
+  function encode(network, field, payload, who) {
+    assertNetwork(network, who);
+    return encodeValidated(network, field, payload);
   }
   function assertHash20(hash, who) {
     if (!isBytes3(hash)) {

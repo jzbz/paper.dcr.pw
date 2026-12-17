@@ -61,7 +61,7 @@ consensus-critical byte format is verified byte-for-byte against
 from the audited [`@noble`](https://github.com/paulmillr/noble-curves) /
 [`@scure`](https://github.com/paulmillr/scure-bip39) packages that dcr-ts builds on. All
 of it is bundled by esbuild into the single offline `index.html`; nothing is fetched at
-runtime. dcr-ts comes from npm as [`dcr-ts@^0.6.0`](https://www.npmjs.com/package/dcr-ts),
+runtime. dcr-ts comes from npm as [`dcr-ts@^0.6.1`](https://www.npmjs.com/package/dcr-ts),
 pinned by hash in `package-lock.json`; it is published from CI on a signed tag, so the
 tarball carries an npm provenance attestation — `npm audit signatures` checks both the
 registry signature and the attestation. (Earlier versions hand-rolled this engine —
@@ -154,17 +154,17 @@ node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet/BIP39 vec
 node test/deliverable.js  # index.html matches a fresh build (and README figures match)
 ```
 
-`index.html` is 330,316 bytes. Just over half is the crypto engine (including the frozen
+`index.html` is 331,190 bytes. Just over half is the crypto engine (including the frozen
 2048-word BIP-0039 English list); most of the rest is the two embedded fonts and the app
 itself:
 
 | part | bytes | |
 | --- | ---: | --- |
-| engine bundle | 171,413 | dcr-ts + `@noble` / `@scure` (incl. BIP39 wordlist), compiled by esbuild |
+| engine bundle | 172,287 | dcr-ts + `@noble` / `@scure` (incl. BIP39 wordlist), compiled by esbuild |
 | fonts | 71,632 | Space Grotesk + JetBrains Mono, base64 woff2 |
 | markup, CSS, app controller, QR, PGP word list | 86,487 | |
 | favicon | 784 | base64 SVG |
-| **total** | **330,316** | |
+| **total** | **331,190** | |
 
 Both generated files are deterministic — rebuilding from unchanged sources reproduces
 them byte for byte.
