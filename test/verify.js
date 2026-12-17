@@ -7,7 +7,7 @@ const nodecrypto = require('crypto');
 // The engine, the word lists, the QR generator and the app's seed extension,
 // loaded the way the page loads them.
 const { DCR, QR, PGP_WORDLIST: PGP } = require('./load-app');
-const pgpIndex = {}; PGP.forEach((w, i) => pgpIndex[w.toLowerCase()] = i);
+const pgpIndex = Object.create(null); PGP.forEach((w, i) => pgpIndex[w.toLowerCase()] = i);
 
 const hex = (b) => Buffer.from(b).toString('hex');
 const fromHex = (h) => new Uint8Array(Buffer.from(h, 'hex'));
@@ -178,6 +178,19 @@ function serialize(node, priv){
   check('unrecognized phrase message lists BIP39 and Decred native',
     await rejection(() => DCR.restoreFromInput('one two three four five six seven eight nine ten eleven twelve')),
     'Not a recognized BIP39 (12/15/18/21/24-word) or Decred (33-word) seed phrase. Check for typos or missing words.');
+  for (const protoWord of ['constructor', 'toString', '__proto__', 'valueOf']) {
+    check(`PGP decode rejects Object.prototype key "${protoWord}"`,
+      await rejection(() => DCR.decodeSeedMnemonic([protoWord, 'adroitness'])),
+      `“${protoWord}” is not in the Decred word list.`);
+    const twelveProto = Array(12).fill(protoWord).join(' ');
+    check(`restoreFromInput rejects Object.prototype key "${protoWord}"`,
+      await rejection(() => DCR.restoreFromInput(twelveProto)),
+      'Not a recognized BIP39 (12/15/18/21/24-word) or Decred (33-word) seed phrase. Check for typos or missing words.');
+  }
+  const tpl = require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'template.html'), 'utf8');
+  check('doVerify guards re-entrancy and restores fixed button label',
+    '' + (tpl.includes('if (btn.disabled) return;') && tpl.includes("btn.textContent = 'Check seed';")),
+    'true');
   const mn15 = await DCR.entropyToMnemonic(new Uint8Array(20));
   const r15 = await DCR.restoreFromInput(mn15);
   check('15-word standard BIP39 restores as bip39', r15.kind + ' / ' + r15.label, 'bip39 / BIP39 · 15 words');

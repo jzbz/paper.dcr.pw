@@ -7596,7 +7596,7 @@ zoo`.split("\n"));
   'use strict';
   var DCR = window.DCR;
   var W = window.PGP_WORDLIST;
-  var IDX = {};
+  var IDX = Object.create(null);
   for (var i=0;i<W.length;i++) IDX[W[i].toLowerCase()] = i;
 
   function E(msg){ var e = new Error(msg); e.userMessage = msg; return e; }
@@ -7662,7 +7662,7 @@ zoo`.split("\n"));
   }
 
   var WLB = window.BIP39_WORDLIST || [];
-  var WLBIDX = {}; for (var bi=0;bi<WLB.length;bi++) WLBIDX[WLB[bi]] = bi;
+  var WLBIDX = Object.create(null); for (var bi=0;bi<WLB.length;bi++) WLBIDX[WLB[bi]] = bi;
   var BIP39_COUNTS = {12:1,15:1,18:1,21:1,24:1};
 
   async function restoreFromInput(text, passphrase){
@@ -8146,16 +8146,18 @@ zoo`.split("\n"));
   }
   async function doVerify(){
     if (!usable()) return;
+    var btn = $('vCheck');
+    if (btn.disabled) return;
     app.classList.remove('vrevealed');
     var seq = ++verifySeq;
-    var btn = $('vCheck'); btn.disabled = true; var prev = btn.textContent; btn.textContent = 'Checking…';
+    btn.disabled = true; btn.textContent = 'Checking…';
     try {
       var res = await window.DCR.restoreFromInput($('vInput').value, $('vPass').value);
       if (seq === verifySeq && usable()) renderVerify(res, null);
     } catch(e){
       if (seq === verifySeq && usable()) renderVerify(null, e.userMessage || e.message || 'Could not read that seed.');
     } finally {
-      btn.disabled = !usable(); btn.textContent = prev;
+      btn.disabled = !usable(); btn.textContent = 'Check seed';
     }
   }
 
@@ -8237,8 +8239,9 @@ zoo`.split("\n"));
   }
 
   function init(){
-    // Sanitize any DOM state serialized by a browser's "Save Page As -> Complete"
-    // before self-test runs, so an online-generated wallet can never linger on disk.
+    // Clear any DOM state serialized by a browser's "Save Page As -> Complete"
+    // before self-test runs, so an online-generated wallet is not displayed on reopen.
+    // Note: JavaScript cannot zeroize immutable strings or GC-managed copies on the JS heap.
     app.classList.remove('dead', 'gen', 'revealed', 'vrevealed', 'vopen');
     $('fatalBar').textContent = '';
     $('vToggle').setAttribute('aria-expanded', 'false');

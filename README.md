@@ -1,6 +1,6 @@
 # Decred Paper Wallet — `index.html`
 
-A **single, self-contained HTML file** — 322 KB, one file, nothing else — that generates
+A **single, self-contained HTML file** — 323 KB, one file, nothing else — that generates
 real, spendable Decred (DCR) mainnet paper wallets **entirely offline**. Open it in any
 modern browser — no server, no network, no runtime dependencies (everything is inlined).
 Save it to disk and run it air-gapped. It needs Chrome or Edge 93, Firefox 92 or Safari
@@ -97,7 +97,7 @@ those dcr-ts primitives. **QR codes** come from Project Nayuki's public-domain g
 `test/load-app.js`), so it tests the encoders, decoders and parser the page ships, and
 keeps its own independent implementations as the oracles those are checked against.
 
-- `test/verify.js` (**83/83**): PGP encode/decode, shipped and oracle, vs
+- `test/verify.js` (**92/92**): PGP encode/decode, shipped and oracle, vs
   `dcrwallet/walletseed` vectors; full derivation (`master + CKD + hash160 + base58check +
   version bytes`) vs `dcrd/hdkeychain` `dprv`/`dpub` extended-key vectors (exact); the
   native reference address and WIF through the shipped derivation; the verify panel's
@@ -141,7 +141,7 @@ code; keeping the crypto as a separate, vector-tested source is the whole point.
 ```
 npm install            # dev deps: dcr-ts (from npm), @noble/hashes, esbuild
 npm run build          # bundle the dcr-ts engine, then inline everything -> index.html
-npm test               # regenerates the bundle, runs the vector suite (83 checks),
+npm test               # regenerates the bundle, runs the vector suite (92 checks),
                        # then checks index.html against a fresh build
 ```
 
@@ -150,11 +150,11 @@ The individual steps, if you want them:
 ```
 npm run bundle         # src/dcr-engine.mjs (+ dcr-ts + noble/scure)  ->  src/engine.bundle.js
 node build.js          # src/template.html + engine.bundle + PGP list + fonts  ->  index.html
-node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet/BIP39 vectors (83/83)
+node test/verify.js    # crypto regression vs canonical dcrd/dcrwallet/BIP39 vectors (92/92)
 node test/deliverable.js  # index.html matches a fresh build (and README figures match)
 ```
 
-`index.html` is 330,175 bytes. Just over half is the crypto engine (including the frozen
+`index.html` is 330,316 bytes. Just over half is the crypto engine (including the frozen
 2048-word BIP-0039 English list); most of the rest is the two embedded fonts and the app
 itself:
 
@@ -162,9 +162,9 @@ itself:
 | --- | ---: | --- |
 | engine bundle | 171,413 | dcr-ts + `@noble` / `@scure` (incl. BIP39 wordlist), compiled by esbuild |
 | fonts | 71,632 | Space Grotesk + JetBrains Mono, base64 woff2 |
-| markup, CSS, app controller, QR, PGP word list | 86,346 | |
+| markup, CSS, app controller, QR, PGP word list | 86,487 | |
 | favicon | 784 | base64 SVG |
-| **total** | **330,175** | |
+| **total** | **330,316** | |
 
 Both generated files are deterministic — rebuilding from unchanged sources reproduces
 them byte for byte.
@@ -215,5 +215,9 @@ test/
   warning that the seed alone will not restore the wallet — store the passphrase
   separately (it is never printed).
 - Print rather than screenshot; store the paper offline, safe from fire and theft.
+- **Browser memory caveat:** JavaScript cannot reliably zeroize immutable strings
+  (seed phrases, WIFs, passphrases) or GC-managed copies on the browser heap; closing
+  the tab or clearing the DOM does not erase RAM. Generate real wallets on a trusted
+  air-gapped/live environment that is powered off afterwards.
 - **Verify before funding:** use the verify panel (or import into a Decred wallet) and
   send a small test deposit first.
